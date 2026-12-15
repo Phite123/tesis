@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Typst: exportar presentación",
+      "type": "shell",
+      "command": "typst",
+      "args": ["compile", "main.typ", "presentacion.pdf"],
+      "options": {
+        "cwd": "${workspaceFolder}/presentacion",
+        "env": {
+          "PATH": "${env:HOME}/.local/bin:${env:PATH}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: actualizar PDF al guardar",
+      "type": "shell",
+      "command": "typst",
+      "args": ["watch", "main.typ", "presentacion.pdf"],
+      "options": {
+        "cwd": "${workspaceFolder}/presentacion",
+        "env": {
+          "PATH": "${env:HOME}/.local/bin:${env:PATH}"
+        }
+      },
+      "isBackground": true,
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "never"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

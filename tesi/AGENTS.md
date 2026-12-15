@@ -6,6 +6,7 @@ Estas pautas recogen las preferencias expresadas por Pedro para este proyecto.
 
 - Trabajar y conversar en español.
 - Pedro quiere ser quien principalmente edite y redacte la tesis. Priorizar observaciones, explicaciones matemáticas, propuestas de estructura y fragmentos sugeridos en la conversación.
+- Cuando Pedro comparta un pasaje por sí solo, responder con una propuesta de redacción en la conversación. Usar un registro formal propio de una tesis y cuidar la fluidez para que también los lectores de otras áreas puedan seguir la idea general.
 - Avisar antes de hacer cualquier cambio en los archivos. No interpretar una consulta o una propuesta de redacción como autorización para aplicarla al documento.
 - Modificar el texto de la tesis cuando Pedro solicite la edición; conservar su voz y las modificaciones que ya haya realizado.
 - Hacer los cambios de redacción directamente en `tesis.tex`. No preparar secciones en archivos `.tex` auxiliares para después volcarlas al documento, porque eso dificulta que Pedro siga los cambios en el editor.
