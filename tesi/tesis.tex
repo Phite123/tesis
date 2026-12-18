@@ -182,7 +182,7 @@ El grupo abeliano de puntos racionales de una curva elíptica $E$ sobre un cuerp
 
 Nos enfocaremos en el rango, que es un valor del que se sabe mucho menos que la torsión, y es componente de muchas conjeturas famosas. De las preguntas principales sobre él algunas son: el rango máximo que puede alcanzar una curva definida sobre $\QQ$, con el récord actual de rango al menos $32$ por Elkies, Klagsbrun y Li~\cite{DujellaRankRecords}, o el máximo dado un grupo de torsión fijo, ver~\cite{ElkiesKlagsbrun2020}; qué valores de rango aparecen infinitas veces, con una heurística por Park, Poonen, Voight y Wood~\cite{ParkPoonenVoightWood2019} que predice infinitas curvas de cada rango hasta $20$ y solo finitas de rango mayor que $21$, dejando abierto el caso $21$; muchas conjeturas que lo relacionan con otros invariantes de la curva, siendo la más famosa la de Birch y Swinnerton-Dyer; y la de dar familias \emph{explícitas} de curvas de un rango fijo. En los últimos años se han empezado a construir ejemplos de este tipo combinando resultados ya conocidos. Hay también resultados de densidad, como el de Bhargava y Shankar~\cite{BhargavaShankar2015} que nos dice que, ordenando las curvas según su altura naïve, el rango promedio es menor o igual a $3/2$, cota que se fue mejorando hasta $0,885$ por ellos mismos en un artículo no publicado~\cite{BhargavaShankar2013}; y la \emph{conjetura minimalista} que predice que el $50\%$ de las curvas son de rango $0$ y el otro $50\%$ de rango $1$, dando un promedio óptimo de $1/2$.
 
-Un resultado conocido de Silverman nos da una forma de construir infinitas curvas sobre $\QQ$ de rango al menos $r$ vía especializaciones de una curva elíptica definida sobre $\QQ(T)$. Usando el método del descenso, que previamente se usaba solo en casos particulares, junto con resultados de combinatoria aditiva para aplicarlo a toda una familia, se encontró una forma de acotar superiormente el rango. Logrando que la cota superior sea igual a la inferior obtenemos una familia de curvas de un rango fijo. El trabajo que hasta la fecha abarca más casos es el preprint de Zywina~\cite{Zywina2026SmallRank} que da ejemplos de curvas de rango $r$ para todo $0\leq r \leq 4$ y sobre cualquier cuerpo de números. 
+Un resultado conocido de Silverman nos da una forma de construir infinitas curvas sobre $\QQ$ de rango al menos $r$ vía especializaciones de una curva elíptica definida sobre $\QQ(T)$. Usando el método del descenso, que previamente se usaba solo en casos particulares, junto con resultados de combinatoria aditiva para aplicarlo a una familia, se encontró una forma de acotar superiormente el rango. Logrando que la cota superior sea igual a la inferior obtenemos una familia de curvas de un rango fijo. El trabajo que hasta la fecha abarca más casos es el preprint de Zywina~\cite{Zywina2026SmallRank} que da ejemplos de curvas de rango $r$ para todo $0\leq r \leq 4$ y sobre cualquier cuerpo de números. 
 
 \medskip
 
@@ -428,13 +428,13 @@ Reducir una ecuación módulo un primo nos permite que el grupo de puntos sea fi
 
 Sea $\pp\trianglelefteq\OO_K$ un ideal primo. Diremos que $E$ tiene \emph{buena reducción} en $\pp$ si admite una ecuación de Weierstrass con coeficientes enteros en $\pp$ cuya reducción es no singular, o lo que es equivalente, si al reducir sus coeficientes a $\OO_K/\pp$ queda una curva no singular. En particular, si un modelo entero tiene discriminante no divisible por $\pp$, tenemos buena reducción. Que $\pp$ divida el discriminante de un modelo no alcanza para afirmar que la reducción es mala: primero puede ser necesario cambiar de modelo.
 
-\begin{prop*}
+\begin{prop}\label{prop:reduccionTorsion}
 Si la curva $E/K$ tiene buena reducción en $\pp$, la reducción de coordenadas proyectivas define un morfismo de grupos
 \[
 E(K)\longrightarrow\bar{E}(\OO_K/\pp),\qquad P\longmapsto\bar{P}.
 \]
 Si $\pp \nmid n$, este morfismo es inyectivo sobre $E(K)[n]$. En particular, los puntos de torsión de orden coprimo con $\pp$ conservan su orden.
-\end{prop*}
+\end{prop}
 
 El uso de coordenadas proyectivas permite reducir también los puntos cuyas coordenadas afines tienen denominadores divisibles por $\pp$; algunos de ellos reducen a $\OO$. 
 
@@ -651,7 +651,7 @@ T\cong
 \]
 \end{prop}
 \begin{proof}
-Partimos del punto $(0,t)$ de orden $3$. Si tenemos un punto de orden $2$, debe satisfacer $y=0$, es decir, $x^3=-t^2$, y entonces tendremos tres puntos de orden $2$ (agregando $\omega$ en la $x$). En la lista de Najman esto descarta los grupos cíclicos de orden $6$ o $12$ y el grupo $\ZZ/3\ZZ\oplus\ZZ/6\ZZ$ ya que no tienen 3 puntos de 2-torsión. Otra razón es que, si hay 2-torsión, $t$ debe ser un cubo para que $x^3=-t^2$ tenga solución, lo que nos da una única curva posible módulo cubos. En este caso el grupo es $\ZZ/2\ZZ\oplus\ZZ/6\ZZ$.
+Partimos del punto $(0,t)$ de orden $3$. Si tenemos un punto de orden $2$, debe satisfacer $y=0$, es decir, $x^3=-t^2$, y entonces tendremos tres puntos de orden $2$ (agregando $\omega$ en la coordenada $x$). En la lista de Najman esto descarta los grupos cíclicos de orden $6$ o $12$ y el grupo $\ZZ/3\ZZ\oplus\ZZ/6\ZZ$ ya que no tienen 3 puntos de 2-torsión. Otra razón es que, si hay 2-torsión, $t$ debe ser un cubo para que $x^3=-t^2$ tenga solución, lo que nos da una única curva posible módulo cubos. En este caso el grupo es $\ZZ/2\ZZ\oplus\ZZ/6\ZZ$.
 
 Tampoco puede aparecer torsión cíclica de orden $9$: el endomorfismo $[\omega]$ actuaría sobre ella como multiplicación por un entero $h$ que cumpliese $h^2+h+1\equiv0 \pmod{9}$. Módulo $3$ esto exige $h\equiv1$, pero entonces $h^2+h+1\equiv3\pmod9$.
 
@@ -685,7 +685,7 @@ Ahora, si las valuaciones de $d$ en $\pp$ y $\bar\pp$ no son iguales módulo 6, 
 
 \medskip
 
-Para trabajar con primos sobre cuerpos de números se suele elegir una congruencia que nos los determine salvo unidades, de forma que tengamos un único representante para el ideal generado. 
+Para trabajar con primos sobre cuerpos de números se suele elegir una congruencia que los determine salvo unidades, de forma que tengamos un único representante para el ideal generado. 
 
 \begin{definition*}
 Diremos que un primo de $\ZZ[\omega]$ es \emph{primario} si es congruente a $1$ módulo $3$.
@@ -726,7 +726,7 @@ y su coordenada $x$ no es cero. Como todos los puntos de torsión los conocemos,
 
 \subsection{Acción de Galois, divisores y emparejamiento de Weil}
 
-Cuando tengamos una curva elíptica definida sobre $K$ nos van a interesar los puntos en $E(\bar{K})$ y a su vez la acción de Galois del grupo absoluto $G_K$ en nuestros puntos, que en un punto $P=(x,y)\in E(\bar{K})$ será
+Cuando tengamos una curva elíptica definida sobre $K$ nos van a interesar los puntos en $E(\bar{K})$ y la acción del grupo absoluto de Galois $G_K$ sobre ellos. Para un punto $P=(x,y)\in E(\bar{K})$, esta acción viene dada por
 \[
 \sigma(P) = (\sigma(x), \sigma(y)) \quad \in E(\bar{K}).
 \]
@@ -744,17 +744,17 @@ Estos forman el grupo de divisores de la curva $\operatorname{Div}(E)$. Cada div
 
 \medskip
 
-También es importante mencionar que existe el \emph{emparejamiento de Weil}, que, dado un $n$, es una función 
+También es importante mencionar que existe el \emph{emparejamiento de Weil}, que, dado $n$, es una función 
 \[
 e_n: E[n]\times E[n] \to \mu_n
 \]
-bilineal, alternada, no degenerada y compatible con la acción de Galois. Además este emparejamiento cumple muchas más propiedades, y algunas contaremos cuando las vayamos a utilizar. 
+bilineal, alternada, no degenerada y compatible con la acción de Galois. Además este emparejamiento cumple muchas más propiedades. 
 
 De la misma manera, asociada a la dual de una isogenia $\phi$ de grado $n$ existe
 \[
-e_{\hat\phi}: E'[\hat\phi]\times E[\phi] \to \mu_n
+e_{\hat\phi}: E'[\hat\phi]\times E[\phi] \to \mu_n.
 \]
-que nos servirá para, cuando $E[\phi]$ sea cíclico y fijemos un generador $Q_0$, dar un isomorfismo $E'[\hat\phi]\cong \mu_n$ compatible con Galois. Esta identificación puede describirse explícitamente con funciones racionales, y usaremos esto para el método para acotar el rango superiormente.
+Si $E[\phi]$ es cíclico de orden $n$ y fijamos un generador $K$-racional $Q_0$, este emparejamiento da un isomorfismo $E'[\hat\phi]\cong \mu_n$ compatible con la acción del grupo de Galois. Esta identificación puede describirse explícitamente con funciones racionales, y usaremos esto para el método para acotar el rango superiormente.
 
 % Dado $Q_0\in E[\phi]$, sea $f\in {K(E)}^\times$ tal que $\operatorname{div}(f)=n(Q_0) - n(\OO)$ y que $f\circ \hat\phi=g^n$ para una $g\in K(E')^\times$, entonces para un $R\in E'[\hat\phi]$ vale 
 % \[
@@ -762,23 +762,23 @@ que nos servirá para, cuando $E[\phi]$ sea cíclico y fijemos un generador $Q_0
 % \]
 % para cualquier $P$ donde esté definido el cociente. Esto tiene sentido porque $g(P+R)^n = f(\hat\phi(P+R)) = f(\hat\phi(P)) = g(P)^n$ por estar $R\in E'[\hat\phi]$, entonces $g(P+R)/g(P) \in \mu_n$, y no depende de $P$. 
 
-\section{Recapitulación}
+\section{Puntos en curvas elípticas}
 
-Es importante detenerse un segundo a pensar en para qué sirve todo esto. Dijimos que estábamos trabajando con $E(\QQ)$ el conjunto de soluciones (sobre los racionales para simplificar) de nuestra ecuación, y encontramos una estructura para él, es decir una relación entre soluciones que nos permitirá encontrar nuevas, estimar cuántas nos faltan y saber cuándo las tenemos todas. Tomemos los ejemplos
+Es importante detenerse un segundo a pensar en para qué sirve todo esto. Dijimos que estábamos trabajando con $E(\QQ)$, el conjunto de soluciones (sobre los racionales para simplificar) de nuestra ecuación, y encontramos una estructura para él, es decir una relación entre soluciones que nos permitirá encontrar nuevas, estimar cuántas nos faltan y saber cuándo las tenemos todas. Tomemos los ejemplos
 \[
 \begin{array}{cc}
 E_1: y^2 = x^3+1 &
 E_2: y^2 = x^3+2
 \end{array}
 \]
-que a simple vista uno esperaría que se comporten parecido, y también que son interesantes si uno quiere saber cuándo un cuadrado es el siguiente o dos más que un cubo. 
+para ver cuanto puede cambiar el comportamiento entre dos curvas ``similares'', y también porque son interesantes si uno quiere saber cuándo un cuadrado es el siguiente o dos más que un cubo. 
 
 Simplemente probando encontramos valores para cada una:
 \[
-P_1 = (2,3) \in E_1(\QQ) \text{ pues } 3^2 = 2^3+1
+P_1 = (2,3) \in E_1(\QQ), \text{ pues } 3^2 = 2^3+1
 \]
 \[
-\text{ y } P_2 = (-1,1) \in E_2(\QQ) \text{ pues } 1^2 = {(-1)}^3+2.
+\text{ y } P_2 = (-1,1) \in E_2(\QQ), \text{ pues } 1^2 = {(-1)}^3+2.
 \]
 
 Como vimos en la sección anterior, podemos calcular los valores de $n\cdot P_i$ para algunos $n$. Primero veamos con la fórmula de duplicación:
@@ -812,9 +812,9 @@ pero usando los polinomios que mencionamos previamente podríamos calcular muy r
 
 \chapter{Superficies elípticas}\label{cap:superficiesElipticas}
 
-En este capítulo presentaremos a las superficies elípticas de un modo orientado a la aplicación que nos interesa: proveer familias de ejemplos de curvas elípticas con puntos independientes prefijados, que en particular tienen una cota inferior del rango, y con parámetros que podamos controlar. 
+En este capítulo presentaremos a las superficies elípticas de un modo orientado a la aplicación que nos interesa: proveer familias de ejemplos de curvas elípticas con puntos independientes prefijados, que en particular nos dan una cota inferior del rango, y con parámetros que podamos controlar. 
 
-Si queremos trabajar con curvas elípticas que cumplan una propiedad fija, lo natural es agregarles un parámetro $T$ y codificar en él la información que queramos. Lo que más nos va a interesar es la sección de los teoremas de especialización, que nos dice que al especializar nuestro parámetro en un elemento del cuerpo, la curva elíptica que queda cumple las propiedades deseadas. La mejor referencia para comenzar con el tema puede ser el Capítulo 3 del ``advanced'' de Silverman~\cite{SilvermanAdvanced}, y para seguir recomendamos el artículo por Schütt y Shioda~\cite{SchuttShioda2010}.
+Si queremos trabajar con curvas elípticas que cumplan una propiedad fija, lo natural es agregarles un parámetro $T$ y codificar en él la información que queramos. Lo que más nos va a interesar es la sección de los teoremas de especialización, que nos dice que al especializar nuestro parámetro en un elemento del cuerpo, la curva elíptica que queda cumple las propiedades deseadas. La mejor referencia para comenzar con el tema puede ser el Capítulo 3 del libro más avanzado de Silverman~\cite{SilvermanAdvanced}, y para seguir recomendamos el artículo por Schütt y Shioda~\cite{SchuttShioda2010}.
 
 Por ejemplo, si nos interesa el caso de $j$-invariante igual a 0 las curvas tendrán la forma $y^2=x^3+d$; y si además queremos tener un punto de 3-torsión asegurado para el 3-descenso, entonces, notando que si $x=0$ queda $y^2 = d$ y esto puede tener dos soluciones, tenemos que la curva 
 \[
@@ -825,6 +825,8 @@ tiene siempre un punto de 3-torsión y $j$-invariante igual a 0 ($t\neq 0$ para 
 E_k : y^2 = x^3 + {(k^2-1)}^2
 \]
 que tiene el punto $(k^2-1 , k(k^2-1))$. Este punto tiene orden infinito sobre $\QQ(k)$, como comprobaremos en la sección~\ref{sec:superficiesK3}. Esto da rango genérico positivo, aunque no necesariamente en cada especialización: para $k=0$ el punto tiene orden $2$, y para $k=\pm1$ la ecuación es singular.
+
+Para tener rango par, trabajaremos con la superficie definida por la misma ecuacion pero sobre el cuerpo $K=\QQ(\omega)$. Esto nos permite tener el punto $[\omega]P=(\omega(k^2-1) , k(k^2-1))$.
 
 \section{Definiciones y grupo de Mordell--Weil}
 
@@ -840,7 +842,7 @@ no se anule; lo que se traduce a pedir que la función $\Delta_{F_T}$ no sea con
 
 También es posible querer tener más parámetros, pero pensando también en querer especializar ``una sola vez'', es decir tener una relación entre ellos que los haga una familia a un parámetro. Si fuesen dos parámetros relacionados, esto se podría representar como una curva $\cc$, pensándola como la relación entre los parámetros, y con $A$ y $B$ viviendo en el cuerpo $K(\cc)$ de funciones definidas en los puntos de la curva; y nuevamente con alguna condición para que cada evaluación de $A$ y $B$ en un punto de la curva nos dé una curva elíptica. El caso anterior sería también un caso particular de este tomando la recta $\PP^1(K)$.
 
-Otra forma de definir superficies elípticas (la que usaremos finalmente) es considerar el $t$ como una variable más y ver el conjunto
+Otra forma de definir superficies elípticas (la que usaremos finalmente) es considerar $t$ como una variable más y ver el conjunto
 \[
 \ee = \lla (x,y,t)\in K^3 : y^2=x^3+A(t)x+B(t) \rla
 \]
@@ -851,18 +853,18 @@ Algo que estamos pasando por alto en esta lógica es que las curvas elípticas, 
 Entonces estamos listos y motivados para la definición:
 
 \begin{definition*}
-Dada $\cc$ una curva proyectiva no singular, una \emph{superficie elíptica} sobre $\cc$ consiste de lo siguiente:
+Dada $\cc$ una curva proyectiva no singular sobre un cuerpo $K$, una \emph{superficie elíptica} sobre $\cc$ consiste de lo siguiente:
 \begin{enumerate}[label=\roman*.]
-    \item una variedad $\ee$ proyectiva, no singular y de dimensión dos,
-    \item un morfismo relativamente minimal\footnote{Condición técnica que implica que no pueda simplificarse en $\bar{K}$: que en todo   $\ee\xrightarrow{h}\ee'\xrightarrow{\pi'}\cc$ que factorice a $\pi$ con $h$ propio y birracional, $h$ resulte un isomorfismo.} $\pi:\ee\to\cc$ tal que $\ee_t=\pi^{-1}(t)$ es una curva elíptica para todo $t\in\cc(\bar{K})$ salvo finitos,
+    \item una variedad $\ee$ sobre $K$ proyectiva, no singular y de dimensión dos,
+    \item un morfismo relativamente minimal\footnote{Condición técnica que implica que no pueda simplificarse en $\bar{K}$: que en todo   $\ee\xrightarrow{h}\ee'\xrightarrow{\pi'}\cc$ que factorice a $\pi$ por otra variedad proyectiva, no singular y de dimensión dos con $h$ propio y birracional, $h$ resulte un isomorfismo.} $\pi:\ee\to\cc$ tal que $\ee_t=\pi^{-1}(t)$ es una curva elíptica para todo $t\in\cc(\bar{K})$ salvo finitos,
     \item y una sección distinguida $\sigma_\OO$ de $\pi$.
 \end{enumerate}
 \end{definition*}
 
-Esta noción de superficie elíptica es equivalente a la de una curva elíptica definida sobre el cuerpo $K(\cc)$, la demostración de esto requiere herramientas de geometría algebraica y muchas definiciones, no la daremos acá pero está bien mencionar el análogo al grupo de puntos y sus propiedades:
+Esta noción de superficie elíptica es equivalente a la de una curva elíptica definida sobre el cuerpo $K(\cc)$. La demostración de esto requiere herramientas de geometría algebraica y muchas definiciones, no la daremos acá pero está bien mencionar el análogo al grupo de puntos y sus propiedades:
 
 \begin{definition*}
-El conjunto
+El \emph{grupo (abeliano) de secciones} de la superficie elíptica es el conjunto
 \[
 \ee(\cc) = \lla \text{secciones } \sigma:\cc\to\ee \rla
 \]
@@ -874,10 +876,10 @@ con las operaciones
 (-\sigma)(t) = -_{\ee_t} (\sigma(t))
 \end{array}
 \]
-realizadas sobre las fibras, pues (casi todas) son curvas elípticas y entonces podemos sumar e invertir sobre ellas, y con elemento neutro $\sigma_\OO$, es el \emph{grupo (abeliano) de secciones} de la superficie elíptica.
+realizadas sobre las fibras, pues (casi todas) son curvas elípticas y entonces podemos sumar e invertir sobre ellas, y con elemento neutro $\sigma_\OO$.
 \end{definition*}
 
-Dos cosas que querríamos ahora son un análogo al teorema de Mordell--Weil, es decir que este grupo sea finitamente generado, y poder distinguir los casos triviales de los interesantes. Esto último se refiere a que uno podría tener una curva elíptica definida sobre $K$ y decir que está definida sobre $K(\cc)$, o también tenerla sobre $K(\cc)$ pero que sea isomorfa a una definida sobre $K$, y ambos casos querríamos evitarlos para que la superficie realmente parametrice una familia de curvas elípticas ``distintas''. Es fácil ver que esta condición es equivalente a pedir que la superficie $\ee$ no sea de la forma $E_0 \times \cc$ para una curva elíptica $E_0$ definida sobre el cuerpo $K$, ya que en este caso todas las fibras serían $E_0$. La equivalencia de superficies que nos interesa acá es mediante mapas birracionales (racionales en ambas direcciones) que respeten el morfismo $\ee\to\cc$. Si $\ee \sim E_0 \times \cc$ se dice que la superficie es \emph{split}, y caso contrario \emph{non-split}. Resulta que en el caso de cuerpos arbitrarios estos dos elementos vienen de la mano:
+Dos cosas que querríamos ahora son un análogo al teorema de Mordell--Weil, es decir que este grupo sea finitamente generado, y poder distinguir los casos triviales de los interesantes. Esto último se refiere a que uno podría tener una curva elíptica definida sobre $K$ y decir que está definida sobre $K(\cc)$, o también tenerla sobre $K(\cc)$ pero que sea isomorfa a una definida sobre $K$, y querríamos evitar ambos casos para que la superficie realmente parametrice una familia de curvas elípticas ``distintas''. Es fácil ver que esta condición es equivalente a pedir que la superficie $\ee$ no sea de la forma $E_0 \times \cc$ para una curva elíptica $E_0$ definida sobre el cuerpo $K$, ya que en este caso todas las fibras serían $E_0$. La equivalencia de superficies que nos interesa acá es mediante mapas birracionales (racionales en ambas direcciones) que respeten el morfismo $\ee\to\cc$. Si $\ee \sim E_0 \times \cc$ se dice que la superficie es \emph{split}, y caso contrario \emph{non-split}. Resulta que en el caso de cuerpos arbitrarios estos dos elementos vienen de la mano:
 
 \begin{theorem*}[Mordell--Weil para cuerpos de funciones]
 El grupo de secciones de una superficie elíptica non-split es finitamente generado.
@@ -887,7 +889,9 @@ Este teorema corresponde al 6.1 del Capítulo 3 del libro de Silverman~\cite{Sil
 \[
 E_0\times\PP^1 \to \PP^1,
 \]
-entonces sus secciones serán morfismos $\PP^1\to E_0$, pero estos deben ser constantes\footnote{Esto es un hecho conocido de geometría algebraica: todos los morfismos de una curva de género 0 a una de género 1 son constantes.}. Luego, si a cada sección le asignamos su imagen (un punto en $E_0$) tenemos el isomorfismo $E(K(\PP^1)) \cong E_0(K)$, y sabemos que el segundo es finitamente generado por el teorema de Mordell--Weil original (acá usamos que $K$ es un cuerpo de números). Para una curva en general no tendremos la asociación directa a puntos, sino una sucesión exacta corta
+entonces sus secciones serán morfismos $\PP^1\to E_0$, pero estos deben ser constantes\footnote{Esto es un hecho conocido de geometría algebraica: todos los morfismos de una curva de género 0 a una de género 1 son constantes.}. Luego, si a cada sección le asignamos su imagen (un punto en $E_0$) tenemos el isomorfismo $E(K(\PP^1)) \cong E_0(K)$, y sabemos que el segundo es finitamente generado por el teorema de Mordell--Weil original (acá usamos que $K$ es un cuerpo de números). 
+
+Para una curva en general no tendremos la asociación directa a puntos, sino una sucesión exacta corta
 \[
 0\to E_0(K) \to E_0(K(\cc)) \to \operatorname{Hom}_K(J_\cc , E_0) \to 0
 \]
@@ -897,7 +901,7 @@ La teoría de superficies elípticas a partir de este punto se pone más técnic
 
 \section{Superficies elípticas racionales y K3}\label{sec:superficiesK3}
 
-En esta sección presentaremos una clasificación de las superficies elípticas, hay herramientas para estudiar su rango y más propiedades en cada caso que no presentaremos pero se pueden buscar, especialmente en el artículo de Schütt--Shioda~\cite{SchuttShioda2010}. Seguiremos la presentación de Elkies~\cite{Elkies2007HighRank}, basada en el artículo de Shioda~\cite{Shioda1990MordellWeil}.
+En esta sección presentaremos una clasificación de las superficies elípticas. Hay herramientas para estudiar su rango y más propiedades en cada caso que no presentaremos pero se pueden encontrar principalmente en el artículo de Schütt--Shioda~\cite{SchuttShioda2010}. Seguiremos la presentación de Elkies~\cite{Elkies2007HighRank}, basada en el artículo de Shioda~\cite{Shioda1990MordellWeil}.
 
 Dada una familia $y^2=x^3+A(T)x+B(T)$, luego de eliminar denominadores y tomar $A,B \in K[T]$, sus grados (como polinomios) permiten clasificar la superficie. Para que esto tenga sentido necesitamos decir algo sobre modelos, porque podríamos tener muchas ecuaciones para una misma superficie. Esto se realiza solo para la clasificación u otros motivos geométricos. 
 
@@ -911,21 +915,21 @@ X=\frac{x}{T^{2m}},\qquad Y=\frac{y}{T^{3m}}.
 \]
 Por la definición de $m$ nos quedan polinomios en $s = 1/T$ y podemos evaluarlos en 0 para obtener el comportamiento en $T=\infty$. 
 
-Lo que nos faltaría es resolver los puntos singulares de la superficie, que se hace geométricamente mediante blow-ups, que no vamos a contar pero no hace falta tampoco. Una vez hecho esto tenemos el \emph{modelo minimal de Kodaira--Néron}, y la siguiente clasificación:
+Lo que nos faltaría es resolver los puntos singulares de la superficie, que se hace geométricamente mediante blow-ups, que no vamos a contar aca. Una vez hecho esto tenemos el \emph{modelo minimal de Kodaira--Néron}, y la siguiente clasificación:
 
-\begin{prop*}
-Dado un modelo minimal, el entero $m$ determina los siguientes casos~\cite{SchuttShioda2010}:
+\begin{prop*}[{\cite[\S~4.10]{SchuttShioda2010}}]
+Dado un modelo minimal, el entero $m$ determina los siguientes casos:
 \begin{enumerate}
-    \item Si $m=0$, la curva es constante y $\ee$ es el producto de una curva elíptica por $\PP^1$.
+    \item Si $m=0$, $\ee$ es el producto de una curva elíptica sobre $K$ por $\PP^1$.
     \item Si $m=1$, $\ee$ es una superficie elíptica geométricamente racional.
     \item Si $m=2$, $\ee$ es una K3 elíptica.
     \item Si $m>2$, $\ee$ es una superficie propiamente elíptica, de dimensión de Kodaira $1$.
 \end{enumerate}
 \end{prop*}
 
-Para nuestra aplicación, el caso $m=0$ no nos interesa ya que corresponde a una superficie split. El caso $m=1$ permite calcular el rango geométrico (que nos interesa para nuestro rango sobre $K(T)$) a partir de las fibras singulares y buscar generadores de los puntos resolviendo finitas identidades. Aquí \emph{geométricamente racional} significa birracional a $\PP^2$ sobre $\bar K$. Con $m=2$ podemos alcanzar rangos geométricos mayores y aprovechar distintas fibraciones elípticas sobre una misma K3. Estas serán distintas formas de especializar en la superficie para obtener curvas elípticas, pero que no sean ``cambiar T por T+1'' sino realmente curvas diferentes. Ambos tienen igualmente cotas de máximo rango posible para la superficie, y en consecuencia máximo rango que podemos asegurarnos en las curvas luego. El \emph{método Elkies} para encontrar curvas de rango alto parte de la superficie K3 con el mayor posible: 17 (sobre los números racionales), hace un cambio de base para tener rango 18 y luego busca especializaciones donde la curva tenga muchos puntos independientes adicionales.
+Para nuestra aplicación, el caso $m=0$ no nos interesa ya que corresponde a una superficie split. El caso $m=1$ permite calcular el rango geometrico (es decir sobre $\bar{K}(T)$) a partir de las fibras singulares y buscar generadores de los puntos resolviendo finitas identidades, y con esto podemos calcular el rango sobre $K(T)$. Aquí \emph{geométricamente racional} significa birracional a $\PP^2$ sobre $\bar K$. Con $m=2$ podemos alcanzar rangos geométricos mayores y aprovechar distintas fibraciones elípticas sobre una misma K3. Estas serán distintas formas de especializar en la superficie para obtener curvas elípticas, pero que no sean ``cambiar $T$ por $T+1$'' sino realmente curvas diferentes. Ambos tienen igualmente cotas de máximo rango posible para la superficie, y consecuentemente del máximo rango que podemos asegurarnos en las curvas. El \emph{método Elkies} para encontrar curvas de rango alto parte de la superficie K3 con el mayor posible: 17 (sobre los números racionales), hace un cambio de base para tener rango 18 y luego busca especializaciones donde la curva tenga muchos puntos independientes adicionales.
 
-El caso $m>2$ también permite construir familias de rango alto, pero no presenta esa posibilidad de tener más de una fibración elíptica. El rango que uno puede obtener de una misma superficie se reduce a medida que aumenta el número total de componentes adicionales en las fibras reducibles, y la estrategia para deshacernos de ellas era el de cambiar la fibración por una con menos, y por eso no se utilizan estas superficies para los métodos que queremos. 
+El caso $m>2$ también permite construir familias de rango alto, pero no presenta esa posibilidad de tener más de una fibración elíptica. El rango que uno puede obtener de una misma superficie se reduce a medida que aumenta el número total de componentes adicionales en las fibras reducibles, y la estrategia para deshacernos de ellas era la de cambiar la fibración por una con menos, y por eso no se utilizan estas superficies para los métodos que queremos. 
 
 No vamos a entrar en estos temas, pero en los artículos citados se encuentran las herramientas para trabajar con cada caso. Todavía no fueron aplicadas estas herramientas más complejas en los tipos de resultados que nos interesan.
 
@@ -934,40 +938,40 @@ No vamos a entrar en estos temas, pero en los artículos citados se encuentran l
 
 Vamos a comentar la recopilación del apéndice C, sección 20, de Silverman~\cite{SilvermanAEC}, conservando también la versión que usaremos para la familia que nos interesa.
 
-Recordemos que a nosotros nos interesa generar una familia de curvas elípticas con características particulares de su grupo de Mordell--Weil, y que dijimos que íbamos a hacer esto vía especialización de una superficie elíptica. Hasta ahora vimos (comentamos) la construcción de ese grupo en el contexto de superficies elípticas y algunas de sus propiedades. Veamos ahora cuándo esas propiedades se traspasan a las curvas que obtenemos.
+Recordemos que nos interesa generar una familia de curvas elípticas con características particulares de su grupo de Mordell--Weil, y que dijimos que íbamos a hacer esto vía especialización de una superficie elíptica. Hasta ahora vimos (comentamos) la construcción de ese grupo en el contexto de superficies elípticas y algunas de sus propiedades. Veamos ahora cuándo esas propiedades se traspasan a las curvas que obtenemos.
 
-Si tenemos una superficie elíptica $\ee\to\cc$ y un punto $P\in E(K(\cc))$ en la curva elíptica asociada, ya definimos que la sección $\sigma_P:\cc\to\ee$, que notamos $t\mapsto P_t$, era el análogo a los puntos. Intuitivamente era como elegir en cada curva \emph{el mismo punto} a lo largo de la superficie. Dando vuelta esta asignación podemos decir que cada $t\in\cc(K)$ cuya fibra sea no singular define un mapa de especialización
+Tenemos una superficie elíptica $\ee\to\cc$ y un punto $P\in E(K(\cc))$ en la curva elíptica asociada, que recordemos que corresponde a la sección $\sigma_P:\cc\to\ee$, que notamos $t\mapsto P_t$. Intuitivamente era como elegir en cada curva \emph{el mismo punto} a lo largo de la superficie. Podemos entonces, dando vuelta esta asignación, decir que cada $t\in\cc(K)$ cuya fibra sea no singular define un mapa de especialización
 \[
-\sigma_t:E(K(\cc))\longrightarrow\ee_t(K),\qquad P\longmapsto P_t.
+\sigma_t:E(K(\cc))\longrightarrow \ee_t(K),\qquad P\longmapsto P_t.
 \]
 
-En una ecuación de Weierstrass, eso no es más que reemplazar el parámetro $T$ por $t$, usando coordenadas proyectivas si aparecen polos. Es un morfismo de grupos por la definición que dimos de suma de secciones.
+Donde $\ee_t$ será una curva elíptica. En una ecuación de Weierstrass, eso no es más que reemplazar el parámetro $T$ por un elemento $t\in K$, usando coordenadas proyectivas si aparecen polos. Es un morfismo de grupos por la definición que dimos de suma de secciones.
 
 \subsection*{Conservar el grupo al especializar}
 
-El teorema de irreducibilidad de Hilbert nos decía que, dado un polinomio irreducible en dos variables, hay infinitas especializaciones en una de ellas que lo mantienen irreducible (como polinomio de una variable ahora). Algo similar a esto nos interesaría que ocurra con nuestras superficies elípticas: que las especializaciones sean curvas elípticas y que preserven sus relaciones algebraicas (es decir, el grupo de Mordell--Weil). 
+El teorema de irreducibilidad de Hilbert nos dice que, dado un polinomio irreducible en dos variables, hay infinitas especializaciones en una de ellas que lo mantienen irreducible (como polinomio de una variable ahora). Algo similar a esto nos interesaría que ocurra con nuestras superficies elípticas: que las especializaciones sean curvas elípticas y que preserven sus relaciones algebraicas (es decir, el grupo de Mordell--Weil). 
 
 Primero podemos considerar familias con varios parámetros independientes. Néron demostró que hay infinitas especializaciones que conservan todos los puntos y sus relaciones, usando una generalización del teorema de irreducibilidad de Hilbert.
 
 \begin{theorem*}[Néron]
 Sea $E$ una curva elíptica sobre $K(T_1,\ldots,T_m)=K(\PP^m)$, con $m\geq1$. Hay infinitos $t\in\PP^m(K)$ para los cuales la especialización está definida y el morfismo
 \[
-\sigma_t:E(K(\PP^m))\longrightarrow E_t(K)
+\sigma_t:E(K(\PP^m))\longrightarrow \ee_t(K)
 \]
 es inyectivo.
 \end{theorem*}
 
-Esto no nos basta para especializar en cualquier lado, como necesitamos poner condiciones al $t$ vamos a querer tener infinitos con ciertas congruencias (por ejemplo). Esto se puede arreglar aun usando el teorema anterior o simplemente ver el siguiente resultado de Silverman que nos da una condición que es suficiente: las excepciones son finitas.
+Esto no nos basta para especializar en cualquier lado, como necesitamos poner condiciones a $t$ vamos a querer tener infinitos con ciertas congruencias (por ejemplo). Esto se puede arreglar incluso usando el teorema anterior, o simplemente ver el siguiente resultado de Silverman que nos da una condición que es suficiente: las excepciones son finitas.
 
 \begin{theorem*}[Silverman]
-Sea $E/K(\cc)$ una curva elíptica con $j$-invariante no constante. El mapa
+Sea $E/K(\cc)$ una curva elíptica con $j$-invariante no constante (como polinomio de $K(\cc)$). El mapa
 \[
-\sigma_t:E(K(\cc))\longrightarrow\ee_t(K)
+\sigma_t:E(K(\cc))\longrightarrow \ee_t(K)
 \]
 está definido y es inyectivo para todos salvo finitos $t\in\cc(K)$.
 \end{theorem*}
 
-Esta es la versión del teorema~20.3 del apéndice C. La misma conclusión vale si la superficie es non-split, por~\cite[Cap.~III, teorema~11.4]{SilvermanAdvanced}. Esta versión más amplia es la que nos interesa para familias con $j=0$: que el $j$-invariante sea constante no implica que la familia sea split.
+Esta es la versión del teorema~20.3 del apéndice C. La misma conclusión vale si la superficie es non-split, por~\cite[Teorema~III.11.4]{SilvermanAdvanced}. Esta versión más amplia es la que nos interesa para familias con $j=0$: que el $j$-invariante sea constante no implica que la familia sea split.
 
 La forma de ver lo que queremos es que si tenemos $r$ puntos independientes en $E(K(\cc))$ entonces sus especializaciones serán independientes por inyectividad, ya que una combinación que nos dé $\OO$ podría traerse a la superficie. Similarmente se mantiene la torsión. En particular, el rango de las curvas es al menos el de la superficie fuera de esas excepciones.
 
@@ -975,17 +979,17 @@ La demostración utiliza la teoría de alturas: al crecer la altura de $t$, las 
 
 \medskip
 
-Cuando el rango de una especialización es estrictamente mayor que el de la superficie se dice que hay un \emph{salto de rango}, pero sobre cuándo ocurre esto no se sabe realmente mucho. Para familias no triviales sobre $\QQ$, se espera que las especializaciones de rango igual al genérico o uno mayor tengan densidad total $1$, respecto a la altura del parámetro. Ni siquiera se sabe en general si hay infinitas sin salto de rango. En el preprint~\cite{Zywina2025RankDoesNotJump}, Zywina da el primer ejemplo no isotrivial donde se demuestra esa infinitud con los métodos que estamos contando.
+Cuando el rango de una especialización es estrictamente mayor que el de la superficie se dice que hay un \emph{salto de rango}, pero sobre cuándo ocurre esto no se sabe realmente mucho. Para familias no triviales sobre $\QQ$, se espera que las especializaciones de rango igual al genérico o uno mayor tengan densidad total $1$, respecto a la altura del parámetro. Ni siquiera se sabe en general si hay infinitas sin salto de rango. En el preprint~\cite{Zywina2025RankDoesNotJump}, Zywina da el primer ejemplo no trivial donde se demuestra esa infinitud, y lo hace con estos métodos.
 
 \subsection*{Qué podemos llevarnos a las curvas}
 
-Chequear la independencia de secciones en la superficie puede ser difícil, o al menos lo es más que chequear independencia de los puntos en alguna especialización, y la siguiente observación nos dice que eso basta para obtener independencia en toda la superficie:
+Chequear la independencia de secciones en la superficie puede ser difícil, o al menos lo es más que chequear independencia de los puntos en alguna especialización, y la siguiente proposición nos dice que eso basta para obtener independencia en toda la superficie:
 
-\begin{remark*}
+\begin{prop*}
 Sean $P_1,\ldots,P_r\in E(K(\cc))$. Si en una fibra no singular sus especializaciones son independientes módulo torsión, entonces los puntos originales también lo son.
-\end{remark*}
+\end{prop*}
 \begin{proof}
-Una relación entre los $P_i$ que diese un punto de torsión produciría la misma relación módulo torsión al especializar. La independencia en la fibra obliga a que todos sus coeficientes sean cero.
+Una relación entre $P_i$ que diese un punto de torsión produciría la misma relación módulo torsión al especializar. La independencia en la fibra obliga a que todos sus coeficientes sean cero.
 \end{proof}
 
 \medskip
@@ -1014,15 +1018,15 @@ Sean $E,E'$ curvas elípticas sobre $K(\cc)$ y sea $\phi:E\to E'$ una isogenia d
 definida sobre $K$ y de grado $n$. Si $\ker(\phi)=\lc T_0\rc$ para un punto $T_0\in E(K(\cc))$ de orden $n$, entonces $\ker(\phi_t)=\lc {(T_0)}_t\rc$.
 \end{prop*}
 
-La demostración no la presentaremos, pero es nuevamente excluir finitos parámetros por todo lo que podría reducir mal o bajar el grado, y en los lugares restantes es un mapa racional que manda el neutro al neutro, entonces es morfismo y respeta la ley de grupo. Se puede ver en~\cite{SilvermanAdvanced}. 
+La demostración no la presentaremos, pero consta nuevamente de excluir finitos parámetros por todo lo que podría reducir mal o bajar el grado, y en los lugares restantes la isogenia es un mapa racional que manda el neutro al neutro, entonces es morfismo y respeta la ley de grupo. 
 
 \begin{example}
 En la familia, sobre $K=\QQ(\omega)$,
 \[
 E_k:y^2=x^3+{(k^2-1)}^2,\qquad
-E'_k:y^2=x^3-27{(k^2-1)}^2.
+E'_k:y^2=x^3-27{(k^2-1)}^2,
 \]
-La isogenia proveniente de cocientar por el generador de la $3$\nbd-torsión, tomando $t=k^2-1$, queda, fuera del núcleo, igual a
+la isogenia proveniente de cocientar por el generador de la $3$\nbd-torsión queda, fuera del núcleo, igual a
 \[
 \phi_k(x,y)=\lp
 \frac{x^3+4{(k^2-1)}^2}{x^2},
@@ -1030,23 +1034,23 @@ La isogenia proveniente de cocientar por el generador de la $3$\nbd-torsión, to
 \rp.
 \]
 
-Lo que probamos es que, para cada $k_0\in K$ con $k_0\neq\pm 1$, basta reemplazar $k$ por $k_0$: obtenemos una isogenia de grado $3$ con núcleo $\lc(0,k_0^2-1)\rc$. Los valores $k_0=\pm1$ se excluyen porque ambas curvas son singulares. También tendríamos que excluir los denominadores de la isogenia en $x$, pero no excluyen otros parámetros porque los puntos con $x=0$ forman, junto con $\OO$, el núcleo y se envían a $\OO$ (Vélu nos da la fórmula en todos los puntos fuera del núcleo).
+Lo que probamos es que, para cada $k_0\in K$ con $k_0\neq\pm 1$, basta reemplazar $k$ por $k_0$ en las ecuaciones, para obtener curvas elípticas con una isogenia de grado $3$ con núcleo $\lc(0,k_0^2-1)\rc$ entre ellas. Los valores $k_0=\pm1$ se excluyen porque ambas curvas son singulares. También tendríamos que excluir los denominadores de la isogenia en $x$, pero no excluyen otros parámetros porque los puntos con $x=0$ forman, junto con $\OO$, el núcleo y se envían a $\OO$ (Vélu nos da la fórmula en todos los puntos fuera del núcleo).
 \end{example}
 
 
 \section{Construir superficies elípticas de rango alto}\label{sec:construirRangoAlto}
 
-Lo primero para mencionar en esta sección es que no hay una teoría para obtener relaciones entre los parámetros. Hay diversas maneras de obtenerlos contadas (o no) a lo largo de la bibliografía, y presentaremos algunas como ejemplos.
+Lo primero para mencionar en esta sección es que no hay una teoría para encontrar superficies elipticas con puntos especificos, constan de construir relaciones entre parámetros. Hay diversas maneras de obtenerlos contadas (o no) a lo largo de la bibliografía, y presentaremos algunas como ejemplos.
 
 Recordemos que queremos $r$ puntos independientes sobre $K(\cc)$. Podemos elegir la forma de los puntos y buscar los coeficientes que hagan que todos pertenezcan a la misma curva.
 
-La que utilizamos para el ejemplo fue muy simple: primero determinamos la forma necesaria para $j$-invariante 0 y un punto de 3-torsión: $y^2 = x^3+t^2$ y luego determinamos $t$ para tener un punto libre. La idea de poner $x=t$ fue arbitraria, pero nos dio una opción posible: como quedó $y^2=t^2(t+1)$ solo hizo falta que $t+1$ sea un cuadrado. De esta forma, con $t=k^2-1$ conseguimos tener el punto $(t,t\sqrt{t+1})$ en la curva (y definido en el cuerpo). 
+La que utilizamos para el ejemplo en la introducción del capitulo fue muy simple: primero determinamos la forma necesaria para $j$-invariante 0 y un punto de 3-torsión: $y^2 = x^3+t^2$ y luego determinamos $t$ para tener un punto libre. La idea de poner $x=t$ fue arbitraria, pero nos dio una opción posible: como quedó $y^2=t^2(t+1)$ solo hizo falta que $t+1$ sea un cuadrado. De esta forma, con $t=k^2-1$ conseguimos tener el punto $P=(t,t\sqrt{t+1})$ en la curva (y definido en el cuerpo). 
 
 Veamos construcciones más complejas.
 
 \subsection{Construcciones mediante identidades}
 
-Otra construcción para $j=0$ la dan Choudhry y Zargar~\cite{ChoudhryZargar2016} con la siguiente idea: En la familia $y^2=x^3+t^2$ (los autores escriben $k$ en lugar de $t$) queremos que varias diferencias $v_i^2-u_i^3$ sean el mismo cuadrado. Reescribamos sus fórmulas para ver la identidad que las hace funcionar.
+Otra construcción para $j=0$ la dan Choudhry y Zargar~\cite{ChoudhryZargar2016} con la siguiente idea: En la familia $y^2=x^3+t^2$ (los autores escriben $k$ en lugar de $t$) queremos que varias diferencias de la forma $v_i^2-u_i^3$ sean el mismo cuadrado. Reescribamos sus fórmulas para ver la identidad que las hace funcionar.
 
 Para parámetros $a,b,c$, pongamos
 \[
@@ -1089,14 +1093,14 @@ Para aplicar el método del descenso en esta superficie tendríamos que controla
 \[
 \Delta(T)=-2^{16}3^3 \lco(9-T^3)(T^3-7)(T^3+7)(T^6-18T^3+49)\rco ^4,
 \]
-pero con esta especialización no va a ser posible. Otra opción es la de considerar $c=a+b$ para que se cancelen los factores de grado $3$ y $6$, donde los factores irreducibles son a lo sumo cuadráticos y se puede pasar a los siguientes pasos. Queda para otro momento.
+pero con esta especialización no va a ser posible. Otra opción es considerar $c=a+b$ para que se cancelen los factores de grado $3$ y $6$, donde los factores irreducibles son a lo sumo cuadráticos y se puede pasar a los siguientes pasos. Queda para otro momento.
 
 \subsection{Herramientas geométricas y el método de Elkies}
 
-Las identidades anteriores son fáciles de verificar una vez encontradas, pero buscar muchas a la vez produce sistemas grandes. Las superficies K3 permiten organizar esa búsqueda con herramientas procedentes de la geometría que no llegamos a presentar. Contaremos el proceso solo para mencionar que existe y los elementos usados. La referencia expositiva principal es~\cite{Elkies2007HighRank}; las fórmulas completas de su ejemplo de rango $17$ están en~\cite{Elkies2026K3Rank17}.
+Las identidades anteriores son fáciles de verificar una vez encontradas, pero buscar muchas a la vez produce sistemas grandes. Las superficies K3 permiten organizar esa búsqueda con herramientas procedentes de la geometría, que no llegamos a presentar. Contaremos el proceso solo para mencionar que existe y los elementos usados. La referencia expositiva principal es~\cite{Elkies2007HighRank}; las fórmulas completas de su ejemplo de rango $17$ están en~\cite{Elkies2026K3Rank17}.
 
 \begin{enumerate}
-    \item \emph{Elegir la geometría que permita el rango buscado.} Asociado a la superficie existe el grupo de Néron--Severi, que depende de las intersecciones de las curvas por ella, y su rango libre nos da una cota para el de $E(\bar{K}(T))$. Entonces necesitamos un grupo de Néron--Severi grande y pocas componentes de fibras reducibles. Elkies elige las intersecciones que deberían tener los divisores y las secciones usando retículos. Esto impone restricciones antes de buscar los coeficientes de una ecuación.
+    \item \emph{Elegir la geometría que permita el rango buscado.} Asociado a la superficie existe el grupo de Néron--Severi, que depende de las intersecciones de las curvas que viven en ella, y su rango libre nos da una cota para el de $E(\bar{K}(T))$. Entonces necesitamos un grupo de Néron--Severi grande y pocas componentes de fibras reducibles. Elkies elige las intersecciones que deberían tener los divisores y las secciones usando retículos. Esto impone restricciones antes de buscar los coeficientes de una ecuación.
     \item \emph{Encontrar una superficie definida sobre el cuerpo deseado.} Ciertas familias de K3 con esos divisores se parametrizan por curvas modulares o de Shimura. Buscar puntos racionales en ellas permite escoger una superficie sobre $\QQ$. Todavía hay que comprobar que las secciones que interesan también estén definidas sobre $\QQ$.
     \item \emph{Cambiar la fibración si conviene.} Una misma K3 puede admitir distintas fibraciones elípticas, y la cota del rango de la superficie depende de ellas. Esto permite partir de una ecuación fácil de construir y buscar otra fibración que deje más rango para las secciones. 
     \item \emph{Recuperar las ecuaciones y comprobarlas.} Las intersecciones elegidas se traducen en condiciones polinomiales para los coeficientes de la superficie y de sus puntos. Elkies combina búsquedas módulo un primo, levantamientos $p$-ádicos y reconstrucción racional. Al encontrar candidatos se verifican las condiciones y la independencia de los puntos.
@@ -1108,7 +1112,7 @@ En el ejemplo de~\cite{Elkies2026K3Rank17} se dan $17$ secciones independientes,
 
 Otra herramienta es el \emph{cambio de base}, que dada una condición geométrica específica, se puede realizar para convertir una curva en una sección nueva, aumentando así el rango. El ejemplo de hacer~$t\mapsto k^2-1$ es un caso de esto, donde ``agregamos $\sqrt{t+1}$ al cuerpo''. Así Elkies obtiene, a partir de la K3 de rango $17$, cambios de base con rango al menos $18$ sobre $\QQ(T)$. Las nuevas superficies ya no son K3.
 
-También es importante mencionar que, históricamente, a partir de este tipo de resultados es que se empiezan a buscar superficies de rango alto y aquellas especializaciones donde crece lo máximo posible para encontrar curvas de rango alto. Hasta la salida del libro de Silverman~\cite{SilvermanAdvanced} se conocían sobre $\QQ$ familias de rango $13$ por Nagao, y curvas de rango al menos $21$ por Nagao y Kouya. Hoy las construcciones a partir de K3 llegan a rango $18$ de Elkies y el récord conocido para curvas sobre $\QQ$ es $32$. La búsqueda de superficies con muchas secciones y de curvas con muchos puntos independientes sigue abierta:
+También es importante mencionar que, históricamente, a partir de este tipo de resultados es que se empieza a buscar superficies de rango alto y aquellas especializaciones donde crece lo máximo posible para encontrar curvas de rango alto. Hasta la salida del libro de Silverman~\cite{SilvermanAdvanced} se conocían sobre $\QQ$ familias de rango $13$ por Nagao, y curvas de rango al menos $21$ por Nagao y Kouya. Hoy las construcciones a partir de K3 llegan a rango $18$ de Elkies y el récord conocido para curvas sobre $\QQ$ es $32$. La búsqueda de superficies con muchas secciones y de curvas con muchos puntos independientes sigue abierta:
 
 \epigraph{
 And the quest continues!
@@ -1118,7 +1122,7 @@ Silverman
 
 \section{Otras herramientas}\label{sec:conjeturasSuperficies}
 
-Como al seleccionar una familia de curvas con cierta cantidad de puntos independientes aún no tenemos la certeza de que vamos a poder acotar su rango superiormente, podemos orientar la construcción con conjeturas suponiendo que, de ser cierto lo que afirmen, son más herramientas para tener en cuenta. Es importante mencionar que, el uso de estas es para orientar la construcción, pero la demostración posterior de que la familia cumpla es independiente. También presentaremos herramientas relacionadas con el rango para calcularlo o relacionarlo con demás elementos.
+Como al seleccionar una familia de curvas con cierta cantidad de puntos independientes aún no tenemos la certeza de que vamos a poder acotar su rango superiormente, podemos orientar la construcción utilizando conjeturas suponiendo que, de ser cierto lo que afirmen, son más herramientas para tener en cuenta. Es importante mencionar que su uso es para orientar la construcción, pero la demostración posterior de que la familia cumpla es independiente. También presentaremos herramientas relacionadas con el rango para calcularlo o relacionarlo con demás elementos.
 
 \subsection*{El root number y la paridad}
 
@@ -1137,29 +1141,29 @@ W(E/K)=\prod_{v\in M_K}W_v(E).
 \]
 Los lugares de buena reducción aportan $1$, y cada lugar real o complejo aporta $-1$. En reducción multiplicativa el factor es $-1$ si es split y $1$ si no lo es. En reducción aditiva hay fórmulas locales, con especial cuidado en los primos sobre $2$ y $3$; véanse~\cite[apéndice C, sección~16]{SilvermanAEC}.
 
-Una forma de utilizar esto se ve en~\cite{Zywina2025RankTwo} donde antes de determinar las clases de congruencia los rangos posibles son 2 y 3, y como quiere el primero de ellos, busca una familia de parámetros que garantice $W(E/K)=1$.
+Una forma de utilizar la conjetura se ve en~\cite{Zywina2025RankTwo} donde antes de determinar las clases de congruencia los rangos posibles son 2 y 3, y como quiere el primero de ellos, busca una familia de parámetros que garantice $W(E/K)=1$.
 
 \subsection*{Estabilidad en extensiones cuadráticas}
 
 Si tenemos una curva $E:y^2=x^3+Ax+B$ y su ``twist cuadrático por $D$'' (para $D$ no cuadrado) que es la curva $E^{(D)}: Dy^2=x^3+Ax+B$, llamada así por ser isomorfa a la original sobre $L=K(\sqrt D)$, tenemos una relación entre los rangos:
 \[
-\rg E(L)=\rg E(K)+\rg E^{(D)}(K).
+\rg \lp E(L)\rp =\rg \lp E(K)\rp+\rg \lp E^{(D)}(K)\rp.
 \]
 
-Podemos usar esta herramienta para, una vez probado el rango de dos de ellas, obtener el tercero. Zywina en~\cite{Zywina2025RankStability} usa este hecho junto con su familia de curvas de rango 1 sobre $L$ para dar una respuesta negativa al problema 10 de Hilbert sobre los anillos de enteros de cuerpos de números.
+Podemos usar esta herramienta para, una vez probado el rango de dos de ellas, obtener el tercero. Zywina en~\cite{Zywina2025RankStability} usa este hecho junto con su familia de curvas de rango 1 sobre $L$ para dar una respuesta negativa al problema 10 de Hilbert sobre los anillos de enteros de cuerpos de números. El problema pregunta si existe un algoritmo que determine si una ecuación polinómica dada tiene solución en el anillo considerado. Como Zywina construye, para cada extensión cuadrática \(L/K\), infinitas curvas de rango \(1\) sobre ambos cuerpos, se deduce de resultados previos que tal algoritmo permitiría resolver el mismo problema sobre \(\ZZ\), donde ya se sabe que no existe.
 
 
 
-\chapter{Método de descenso y grupo de Selmer}\label{cap:selmer}
+\chapter{Método del descenso y grupo de Selmer}\label{cap:selmer}
 
 
-En este capítulo presentaremos la forma de obtener una cota superior para el rango, conocida como método del descenso. La idea es encontrar un morfismo inyectivo que salga de un cociente del grupo de Mordell--Weil y que podamos controlar su imagen, que tendrá una cantidad de generadores relacionada con la de puntos de torsión e independientes de la curva. Un ejemplo muy claro de 2-descenso está presentado en el libro de Silverman y Tate~\cite{SilvermanTate} y el de Silverman~\cite{SilvermanAEC}. Acá daremos un ejemplo puntual de 3-descenso para motivar y también porque es el que será usado después.
+En este capítulo presentaremos la forma de obtener una cota superior para el rango, conocida como \emph{método del descenso}. La idea es encontrar un morfismo inyectivo que salga de un cociente del grupo de Mordell--Weil y del cual podamos controlar su imagen, que tendrá una cantidad de generadores relacionada con la de puntos de torsión e independientes de la curva. Un ejemplo muy claro de 2-descenso está presentado en los libros de Silverman y Tate~\cite{SilvermanTate} y de Silverman~\cite{SilvermanAEC}. Acá daremos un ejemplo puntual de 3-descenso para motivar y también porque es el que será usado después.
 
-Supongamos que tenemos una curva de la forma $E_t: y^2=x^3+t^2$ con $t$ entero para hacer más fácil. Podemos pasar restando el $t^2$, factorizar y nos queda 
+Supongamos que tenemos una curva de la forma $E_t: y^2=x^3+t^2$, con $t$ entero para simplificar. Podemos pasar restando $t^2$, factorizar y nos queda 
 \[
 (y-t)(y+t) = x^3.
 \]
-Escrito de este modo, para encontrar un punto en la curva nos hace falta encontrar dos números a distancia $2t$ cuyo producto sea un cubo. Si estos números $y-t$ e $y+t$ los escribimos, separando su parte cúbica, como $au^3$ y $bv^3$ con $a,b$ libres de potencias cúbicas\footnote{Acá estamos usando que la factorización es única en $\ZZ$. Cuando trabajemos con el anillo de enteros de un cuerpo de números esto no siempre ocurre, y más bien es la excepción.}, entonces solo necesitamos que $ab$ sea un cubo; sin olvidarnos que $au^3 - bv^3 = -2t$. Por esto tiene sentido ver los elementos $a$ y $b$ en $\QmodT$, y que allí su producto sea 1 nos dice que podemos quedarnos con $a$, y despejar $b$ como su inverso. Para trabajar en $\QmodT$ con coeficientes en $\ZZ$ podemos homogeneizar la ecuación y nos queda:
+Escrito de este modo, para encontrar un punto en la curva nos hace falta encontrar dos números a distancia $2t$ cuyo producto sea un cubo. Si estos números $y-t$ e $y+t$ los escribimos, separando su parte cúbica, como $au^3$ y $bv^3$ con $a,b$ libres de potencias cúbicas\footnote{Acá estamos usando que la factorización es única en $\ZZ$. Cuando trabajemos con el anillo de enteros de un cuerpo de números esto no siempre ocurre, y más bien es la excepción. En $\ZZ[\omega]$ el anillo de enteros de $\QQ(\omega)$ si ocurre.}, entonces solo necesitamos que $ab$ sea un cubo; sin olvidarnos que $au^3 - bv^3 = -2t$. Por esto tiene sentido ver los elementos $a$ y $b$ en $\QmodT$, y que allí su producto sea 1 nos dice que podemos quedarnos con $a$, y despejar $b$ como su inverso. Para trabajar en $\QmodT$ con coeficientes en $\ZZ$ podemos homogeneizar la ecuación y nos queda:
 \[
 C_a: aU^3 - a^{-1}V^3 + 2tW^3 = 0
 \]
@@ -1174,9 +1178,9 @@ y_0=\frac{aU^3+a^{-1}V^3}{2W^3}
 \]
 tenemos que $(x_0,y_0)$ pertenece a $E_t(\QQ)$ y, si $U\neq0$, cumple $[y_0-t]=[a]$. Esta relación entre los puntos de $E_t(\QQ)$ de una clase específica en $\QmodT$ y las soluciones racionales a la ecuación homogénea $C_a$ es la que usaremos para definir el \emph{morfismo de descenso}, cuya imagen nos ayudará a acotar el rango del grupo de Mordell--Weil de la curva.
 
-En todo este razonamiento quedan muchas cosas para analizar que veremos en este capítulo: la asignación de $E_t(\QQ)\to\QmodT$ que vale $(x_0,y_0)\mapsto[y_0-t]$, completada en los puntos excepcionales, es un morfismo cuyo núcleo es la imagen de una isogenia y tiene índice finito. Al cocientar por este obtenemos una inyección en un grupo finito, y eso nos da una cota superior para el rango, que podremos hacerla efectiva con una forma de chequear si $C_a$ tiene una solución entera no nula.
+En todo este razonamiento quedan muchas cosas para analizar que veremos en este capítulo: la asignación de $E_t(\QQ)\to\QmodT$ que vale $(x_0,y_0)\mapsto[y_0-t]$, completada en los puntos excepcionales, es un morfismo cuyo núcleo es la imagen de una isogenia y tiene índice finito. Al cocientar por este obtenemos una inyección en un grupo finito, y eso nos da una cota superior para el rango, que podremos hacerla efectiva una vez que tengamos una forma de chequear si $C_a$ tiene una solución entera no nula.
 
-Este capítulo se basará en los Capítulos VIII y X del libro de Silverman~\cite{SilvermanAEC}, donde también se da un ejemplo de 2-descenso. También se menciona allí que la generalización a cuerpos de números donde $\OO_K$ es un dominio de factorización única es directa.
+Este capítulo se basará en los Capítulos VIII y X del libro de Silverman~\cite{SilvermanAEC}, donde también se da un ejemplo de 2-descenso. También se menciona allí que la generalización a cuerpos de números donde $\OO_K$ es un dominio de factorización única, como $\QQ(\omega)$, es directa.
 
 La aplicación que nos interesa es controlar estos cálculos en una familia de curvas vía condiciones de congruencia sobre ciertos primos (impuestas a posteriori) que nos bastarán para calcular el grupo de Selmer de cada curva, para luego obtener infinitas de rango fijo. En esa dirección aparecieron en los últimos años muchos resultados: Koymans y Pagano~\cite{KoymansPagano2025} combinan 2-descenso y combinatoria aditiva para construir curvas sin crecimiento de rango en ciertas extensiones; Zywina tiene una serie de resultados combinando descenso y especialización de superficies para dar infinitas curvas de cada rango entre 0 y 4 sobre todo cuerpo de números; y Savoie~\cite{Savoie2025QiRank2} obtiene una familia de curvas de rango 2 y $j$-invariante igual a 1728 sobre $\QQ(i)$ usando 2-descenso, cuyo procedimiento adaptaremos al caso que nos interesa: una familia de rango 2 y $j$-invariante igual a 0 sobre $\QQ(\omega)$ usando 3-descenso.
 
@@ -1189,11 +1193,11 @@ En la introducción utilizamos una curva específica que nos permitía encontrar
 
 Supongamos que tenemos una curva $E$ con una isogenia $\phi:E\to E'$. Para que las cuentas se hagan sobre $E$, aplicaremos el descenso a la dual $\hat\phi:E'\to E$: así el morfismo saldrá de $E(K)$ y su núcleo será $\hat\phi(E'(K))$. Toda isogenia tiene una dual del mismo grado, así que podemos aplicar a ella la misma construcción.
 
-Junto con la sucesión exacta corta 
+Junto con la sucesión exacta corta de $G_K$-módulos
 \[
 0 \longrightarrow E'[\hat\phi] \longrightarrow E'(\bar{K}) \overset{\hat\phi}{\longrightarrow} E(\bar{K}) \longrightarrow 0
 \]
-vamos a tener una sucesión exacta larga tomando cohomología de Galois (todos estos grupos son $G_K$-módulos):
+vamos a tener, tomando cohomología de Galois, una sucesión exacta larga:
 \begin{center}
 {\shorthandoff{<>}
 \begin{tikzpicture}[
@@ -1210,7 +1214,10 @@ vamos a tener una sucesión exacta larga tomando cohomología de Galois (todos e
     {$H^1(G_K,E')$};
 
 \node[right=1cm of HE] (HEp)
-    {$H^1(G_K,E)\cdots$};
+    {$H^1(G_K,E)$};
+
+\node[right=1cm of HEp] (continuacion)
+    {$\cdots$};
 
 % Primera fila: cada grupo exactamente encima de su H^1
 \node[above=1.2cm of Hkernel] (kernel)
@@ -1233,6 +1240,7 @@ vamos a tener una sucesión exacta larga tomando cohomología de Galois (todos e
 % Flechas de la segunda fila
 \draw[->] (Hkernel) -- (HE);
 \draw[->] (HE) -- node[above] {$\hat\phi$} (HEp);
+\draw[->] (HEp) -- (continuacion);
 
 % Puntos para la flecha delta
 \coordinate (Rtop) at ([xshift=0.8cm]Ep.east);
@@ -1258,7 +1266,7 @@ y tomando de la mitad obtenemos la \emph{sucesión exacta de Kummer para $\hat\p
 0 \longrightarrow \frac{E(K)}{\hat\phi(E'(K))} \overset{\delta}{\longrightarrow} H^1(G_K,E'[\hat\phi]) \overset{\gamma}{\longrightarrow} H^1(G_K,E')[\hat\phi] \longrightarrow 0
 \]
 
-Rápidamente queremos identificar el segundo y el tercer grupo con otros que conozcamos mejor y podamos controlar, y también entender los morfismos. 
+Rápidamente queremos identificar el segundo y el tercer grupo con otros que conozcamos mejor y podamos controlar, y también entender los morfismos en terminos de esas identificaciones. 
 
 \subsection*{Isomorfismo para \texorpdfstring{$H^1(G_K,E'[\hat\phi])$}{H1(GK,E'[phi dual])}}
 
@@ -1266,17 +1274,17 @@ Para el segundo grupo vamos a hacerlo en el caso particular donde $E[\phi]$ sea 
 \[
 H^1(G_K,\mu_n) \cong \KmodN,
 \]
-y esta será la identificación que usaremos para el descenso.
+y que ese isomorfismo es explicito. Esta será la identificación que usaremos para el descenso.
 
 \subsection*{Grupo de Weil--Châtelet}
 
 Para el tercer grupo, la identificación se consigue asociando espacios homogéneos a la curva, y mirando si es posible encontrar un punto racional en algunos de ellos, ya que corresponderán a un elemento en el núcleo de $\gamma$. El problema de encontrar un punto racional en un espacio homogéneo es casi tan difícil, pero podremos descartar muchos trabajando en las completaciones del cuerpo y sus anillos locales, llegando idealmente a todos los necesarios. Al traducir la sucesión de Kummer a las completaciones de $K$ y estudiar cómo se comporta esta reducción tenemos el proceso completo para determinar una cota superior para el rango, conocido como \emph{método del descenso}.
 
-Nuevamente para no introducir demasiada teoría mencionaremos que asociado a cada curva elíptica existe el grupo de Weil--Châtelet $\operatorname{WC}(E/K)$ de clases de equivalencia de espacios homogéneos sobre $E$. Estos últimos constan de una curva $\cc/K$ junto con una acción de $E$ en $\cc$ definida sobre $K$ simplemente transitiva. Lo importante sobre estos es que, dado un punto $P\in \cc$, tenemos un isomorfismo con $E$ definido sobre $K(P)$ (adjuntar a $K$ las coordenadas de $P$); y esto nos dice que, si $\cc$ tiene un punto $K$-racional entonces está en la clase trivial de $\operatorname{WC}(E/K)$, que es lo que nos interesa calcular. También tenemos el teorema que nos dice que existe una biyección entre $\operatorname{WC}(E/K)$ y $H^1(G_K,E)$ para poder reemplazar uno de los términos de la sucesión. 
+Nuevamente, para no introducir demasiada teoría, mencionaremos que asociado a cada curva elíptica existe el grupo de Weil--Châtelet $\operatorname{WC}(E/K)$ y una biyección entre él y $H^1(G_K,E)$ para poder reemplazar uno de los términos de la sucesión. El grupo $\operatorname{WC}(E/K)$ son las clases de equivalencia de espacios homogéneos sobre $E$. Estos últimos constan de una curva $\cc/K$ junto con una acción de $E$ en $\cc$ definida sobre $K$, simplemente transitiva. Lo importante es que, dado un punto $P\in \cc$, tenemos un isomorfismo $\cc \to E$ definido sobre $K(P)$ (adjuntar a $K$ las coordenadas de $P$); y esto nos dice que, si $\cc$ tiene un punto $K$-racional entonces está en la clase trivial de $\operatorname{WC}(E/K)$, que es lo que nos interesa calcular.
 
 En la sucesión que estamos usando aparece $\operatorname{WC}(E'/K)$: los espacios homogéneos llevan una acción de $E'$, aunque los construimos con funciones sobre $E$.
 
-Para calcular estos espacios homogéneos vamos a elegir un punto $Q_0\in E(K)[\phi]$ que genere el núcleo de $\phi$ (que también será cíclico) y tenemos que encontrar una función racional $f \in {K(E)}^\times$ tal que 
+Para calcular estos espacios homogéneos vamos a elegir un punto $Q_0\in E(K)[\phi]$ que genere el núcleo de $\phi$ (que también será cíclico), y tenemos que encontrar una función racional $f \in {K(E)}^\times$ tal que 
 \[
 \operatorname{div}(f) = n(Q_0) - n(\OO).
 \]
@@ -1298,8 +1306,8 @@ Lo primero que nos falta del procedimiento anterior es calcular la función $f$.
 \[
 h_R(x,y)=
 \begin{cases}
-\displaystyle\frac{\ell_R(x,y)}{x-x(R+Q_0)} & R+Q_0\neq\OO,\\[6pt]
-x-r & R+Q_0=\OO.
+\displaystyle\frac{\ell_R(x,y)}{x-x(R+Q_0)}, & R+Q_0\neq\OO,\\[6pt]
+x-r, & R+Q_0=\OO.
 \end{cases}
 \]
 En el primer caso, la recta del numerador corta a la curva en $R,Q_0,-R-Q_0$, y la vertical del denominador en $R+Q_0,-R-Q_0$. En el segundo, $R=-Q_0$ y usamos directamente la vertical por estos dos puntos. En ambos casos nos queda
@@ -1310,7 +1318,7 @@ Ahora multiplicamos estas funciones:
 \[
 f=\prod_{j=1}^{n-1}h_{jQ_0}.
 \]
-Al sumar sus divisores se cancelan los puntos intermedios y, como $nQ_0=\OO$, queda exactamente $n(Q_0)-n(\OO)$. Así obtenemos $f$ con cuentas de la ley del grupo. Estas son las cuentas en las que se basa el algoritmo de Miller; una versión optimizada está en~\cite[Cap.~XI, teorema~8.1]{SilvermanAEC}.
+Al sumar sus divisores se cancelan los puntos intermedios y, como $nQ_0=\OO$, queda exactamente $n(Q_0)-n(\OO)$. Así obtenemos $f$ utilizando la ley del grupo. Estos son los calculos en los que se basa el algoritmo de Miller; una versión optimizada está en~\cite[Cap.~XI, teorema~8.1]{SilvermanAEC}.
 
 Con $f$ calculada, elegimos un representante $a\in K^\times$ de la clase que queremos estudiar y ponemos $f(x,y)=az^n$ junto con la ecuación de la curva $E$. Luego manipulando algebraicamente se puede simplificar y, en los casos más simples, se puede llegar a una sola fórmula donde solo cambiando el parámetro $a$ tenemos todos los espacios homogéneos. Esto es lo que sucede tanto en los casos de 2-descenso como 3-descenso.
 
@@ -1318,7 +1326,7 @@ En la familia mencionada, la tangente en $(0,t)$ es $y=t$, así que usamos $f=y-
 
 \subsection{Morfismo de descenso}
 
-Ahora nos falta analizar el morfismo $\delta$ pero haciendo la identificación de su codominio con $\KmodN$. Para lo que lo estamos usando únicamente necesitaríamos saber que existe un morfismo inyectivo que sale del cociente de los puntos y que su imagen coincide con el núcleo de $\gamma$, y así podríamos acotarla, es decir, no necesitamos calcularlo explícitamente. Igualmente vamos a presentarlo ya que saber la imagen de los elementos que tenemos (como los puntos de torsión y libres de los que partimos) nos ayudará a saber qué espacios descartar. Antes de empezar con la teoría general notemos que, en el caso de la introducción, encontramos un morfismo que cumplía lo que necesitábamos, con el que incluso nos pudimos armar el espacio homogéneo, y fue simplemente de la estructura de la curva. ``Encontrar un morfismo a ojo'' puede ser la solución en muchos casos para evitar esta parte, pero presentaremos el caso general.
+Ahora nos falta analizar el morfismo $\delta$ pero haciendo la identificación de su codominio con $\KmodN$. Para lo que lo estamos usando únicamente necesitaríamos saber que existe un morfismo inyectivo que sale del cociente de los puntos y que su imagen coincide con el núcleo de $\gamma$, y así podríamos acotarla, es decir, no necesitamos calcularlo explícitamente. Igualmente vamos a presentarlo ya que saber la imagen de los elementos que tenemos (como los puntos de torsión y libres de los que partimos) nos ayudará a saber qué espacios descartar. Antes de empezar con la teoría general notemos que, en el caso de la introducción, encontramos un morfismo que cumplía lo que necesitábamos, con el que incluso nos pudimos armar el espacio homogéneo, y fue simplemente de la estructura de la curva. Encontrar un morfismo ``a ojo'' puede ser la solución en muchos casos para evitar esta parte, pero presentaremos el caso general.
 
 \begin{lemma}\label{lemma:funcionDescenso}
 Dada una isogenia $\hat\phi:E'\to E$ cíclica de grado $n$ y un punto $Q_0\in E(K)[\phi]$ generador del núcleo de $\phi$, existe una función $f\in {K(E)}^\times$ tal que $\operatorname{div}(f)=n(Q_0)-n(\OO)$ que puede normalizarse para que $f\circ\hat\phi=g^n$ para alguna $g\in {K(E')}^\times$.
@@ -1327,7 +1335,7 @@ Dada una isogenia $\hat\phi:E'\to E$ cíclica de grado $n$ y un punto $Q_0\in E(
 \begin{proof}
 Como $Q_0$ tiene orden $n$, el divisor $n(Q_0)- n(\OO)$ (que sería $n$ veces el asociado al punto $Q_0$) es trivial en $\operatorname{Pic}^0(E)$ y por lo tanto es principal: existe $f$ con ese divisor en ${K(E)}^\times$ ($Q_0\in E(K)$ así que $f$ puede tomarse definida sobre $K$). La función asociada a un divisor estará definida salvo constantes. Veamos que, con la constante adecuada, podemos conseguir que $f\circ\hat\phi=g^n$.
 
-Como la isogenia $\hat\phi$ es sobreyectiva, existe un punto $P_0 \in E'(\bar{K})$ con $\hat\phi(P_0)=Q_0$ y las preimágenes de $Q_0$ serán $P_0 + R$ para los $R\in \ker (\hat\phi)$. Entonces, el divisor 
+Como la isogenia $\hat\phi$ es sobreyectiva, existe un punto $P_0 \in E'(\bar{K})$ con $\hat\phi(P_0)=Q_0$ y las preimágenes de $Q_0$ serán $P_0 + R$ para $R\in \ker (\hat\phi)$. Entonces, el divisor 
 \[ 
 D = \sum_{R\in E'[\hat\phi]} (P_0 + R) - \sum_{R\in E'[\hat\phi]} (R) 
 \] 
@@ -1342,10 +1350,10 @@ f\circ\hat\phi = g^n.
 \]
 \end{proof}
 
-La $f$ del lema nos permitirá dar una descripción explícita de $\delta$, donde para puntos $P\in E(K)$ distintos a $\OO$ y $Q_0$ valdrá $\delta(P)=f(P) \mod {(K^\times)}^n$. Para $\OO$, por ser morfismo, debe caer en la clase trivial ($f$ tendría un polo en $\OO$, por eso no está definida); y en $Q_0$ la definimos como el valor de su coeficiente principal $c$ ($f$ tiene un cero en $Q_0$). Juntemos esto en un resultado y demostrémoslo abajo:
+La $f$ del lema permitirá dar una descripción explícita de $\delta$, donde para puntos $P\in E(K)$ distintos a $\OO$ y $Q_0$ valdrá $\delta(P)=f(P) \mod {(K^\times)}^n$. Para $\OO$, por ser morfismo, debe caer en la clase trivial ($f$ tendría un polo en $\OO$, por eso no está definida); y en $Q_0$ la definimos como el valor de su coeficiente principal $c$ ($f$ tiene un cero en $Q_0$). Juntemos esto en un resultado y demostrémoslo abajo:
 
 \begin{theorem}[Morfismo de descenso]\label{thm:morfismoDescenso}
-Sea $f$ la función del lema previo~\ref{lemma:funcionDescenso}. El mapa
+Sea $f$ la función del lema~\ref{lemma:funcionDescenso}. El mapa
 \[
 \begin{array}{crcl}
 \alpha:&E(K) & \longrightarrow & \KmodN \\
@@ -1361,11 +1369,11 @@ está bien definido, es un morfismo, su núcleo es $\hat\phi(E'(K))$ y, cocienta
 \end{theorem}
 
 \begin{proof}
-Veamos la evaluación $f(Q)$ para un $Q \neq Q_0,\OO$. Podemos tomar una de sus preimágenes $P\in E'(\bar{K})$ y $g(P)$ será una raíz $n$-ésima. Para ver la clase de $f(Q)$ vía el isomorfismo en $\KmodN$ nos basta ver cómo actúa un $\sigma \in G_K$ en $g(P)$, es decir, 
+Veamos la evaluación $f(Q)$ para $Q \neq Q_0,\OO$. Podemos tomar una de sus preimágenes $P\in E'(\bar{K})$ y $g(P)$ será una raíz $n$-ésima. Para ver la clase de $f(Q)$ vía el isomorfismo en $\KmodN$ nos basta ver cómo es la accion de $\sigma \in G_K$ en $g(P)$, es decir, 
 \[
 \sigma \mapsto \frac{\sigma(g(P))}{g(P)}.
 \]
-Veremos que este cociclo, luego de las identificaciones, es igual a $\delta(Q)$. Su definición es $\delta(Q) = (\sigma \mapsto \sigma(P)-P)$ para un $P\in E'(\bar{K})$ tal que $\hat\phi(P)=Q$. Es fácil ver que toma valores en $E'[\hat\phi]$ pues $\sigma(Q) = Q$ y $\sigma$ conmuta con $\hat\phi$. Cuando identificamos $E'[\hat\phi]\cong \mu_n$ a través del emparejamiento de Weil con el $Q_0$, nos queda 
+Veremos que este cociclo, luego de las identificaciones, es igual a $\delta(Q)$. Su definición es $\delta(Q) = (\sigma \mapsto \sigma(P)-P)$ para un $P\in E'(\bar{K})$ tal que $\hat\phi(P)=Q$. Es fácil ver que toma valores en $E'[\hat\phi]$, pues $\sigma(Q) = Q$ y $\sigma$ conmuta con $\hat\phi$. Cuando identificamos $E'[\hat\phi]\cong \mu_n$ a través del emparejamiento de Weil con $Q_0$, nos queda 
 \[
 \delta(Q) = (\sigma \mapsto e_{\hat\phi}(\sigma(P)-P,Q_0)).
 \]
@@ -1391,13 +1399,12 @@ Finalmente, como probamos que $\alpha$ coincide, vía $f$ y luego de identificac
 \]
 \end{proof}
 
-\subsection{Grupos de Selmer y Sha}
+\subsection{Grupos de Selmer y de Shafarévich--Tate}
 
-El siguiente paso es reemplazar el término $\KmodN$ por un subgrupo finito y el $\operatorname{WC}(E'/K)$ para que siga siendo una sucesión exacta, y esto se logra con consideraciones locales. Volviendo a la secuencia de Kummer, uno puede considerar un lugar $v\in M_K$ y todos los objetos correspondientes: extender $v$ a $\bar{K}$ para fijar una inclusión de $\bar{K} \subseteq \bar{K_v}$ y un grupo de descomposición $G_v \subseteq G_K$ para fijar su acción en $E'(\bar{K_v})$ y $E(\bar{K_v})$; y así armar la siguiente sucesión:
+El siguiente paso es reemplazar el término $\KmodN$ por un subgrupo finito y el término $\operatorname{WC}(E'/K)$ para que siga siendo una sucesión exacta, y esto se logra con consideraciones locales. Volviendo a la sucesión de Kummer, uno puede considerar un lugar $v\in M_K$ y todos los objetos correspondientes: extender $v$ a $\bar{K}$ para fijar una inclusión de $\bar{K} \subseteq \bar{K_v}$ y un grupo de descomposición $G_v \subseteq G_K$ para fijar su acción en $E'(\bar{K_v})$ y $E(\bar{K_v})$; y así armar la siguiente sucesión:
 \[
-0 \longrightarrow \frac{E(K_v)}{\hat\phi(E'(K_v))} \overset{\delta}{\longrightarrow} H^1(G_v,E'[\hat\phi]){\longrightarrow} \operatorname{WC}(E'/K_v)[\hat\phi] \longrightarrow 0
+0 \longrightarrow \frac{E(K_v)}{\hat\phi(E'(K_v))} \overset{\delta}{\longrightarrow} H^1(G_v,E'[\hat\phi]){\longrightarrow} \operatorname{WC}(E'/K_v)[\hat\phi] \longrightarrow 0.
 \]
-
 Y considerando los mapas de restricción simultáneamente a todos los lugares tenemos el siguiente diagrama conmutativo:
 
 \begin{center}
@@ -1451,31 +1458,33 @@ Y considerando los mapas de restricción simultáneamente a todos los lugares te
 
 Nuestro objetivo era conocer la imagen de $\delta$, o equivalentemente el núcleo de $\gamma$, y ya mencionamos que esto es equivalente a encontrar puntos racionales en espacios homogéneos, que es igualmente una pregunta difícil. Por otro lado, con el mismo razonamiento nos sirve calcular
 \[
-\ker \lp H^1(G_v,E'[\hat\phi])\to \operatorname{WC}(E'/K_v)[\hat\phi] \rp
+\ker \lp H^1(G_v,E'[\hat\phi])\to \operatorname{WC}(E'/K_v)[\hat\phi] \rp,
 \]
 y eso se consigue calculando puntos racionales en espacios homogéneos sobre cuerpos locales, que, gracias al lema de Hensel, se puede hacer en finitos pasos. Esto motiva las siguientes definiciones.
 
 \begin{definition*}
-Dada una isogenia $\hat\phi:E'\to E$ sobre $K$, el \emph{grupo de Selmer} asociado a $\hat\phi$ (o $\hat\phi$-Selmer) es el subgrupo de $H^1(G_K,E'[\hat\phi])$ definido por
+Dada una isogenia $\hat\phi:E'\to E$ sobre $K$, el \emph{grupo de Selmer} asociado a $\hat\phi$ es el subgrupo de $H^1(G_K,E'[\hat\phi])$ definido por
 \[
-S^{(\hat\phi)}(E'/K) = \ker  \lla H^1(G_K,E'[\hat\phi]) \to \displaystyle\prod_{v\in M_K} \operatorname{WC}(E'/K_v) \rla,
+S^{(\hat\phi)}(E'/K) = \ker  \lla H^1(G_K,E'[\hat\phi]) \to \displaystyle\prod_{v\in M_K} \operatorname{WC}(E'/K_v) \rla.
 \]
-El \emph{grupo de Shafarévich--Tate} (o Sha por el carácter $\Sha$) es el subgrupo de $\operatorname{WC}(E/K)$ dado por 
+El \emph{grupo de Shafarévich--Tate} es el subgrupo de $\operatorname{WC}(E/K)$ dado por
 \[
 \Sha (E/K) = \ker  \lla \operatorname{WC}(E/K) \to \displaystyle\prod_{v\in M_K} \operatorname{WC}(E/K_v) \rla.
 \]
 \end{definition*}
 
+Los elementos no nulos de $\Sha(E'/K)$ son precisamente las clases de espacios homogéneos para $E'$ que tienen puntos en todos los lugares, pero ninguno global.
+
 En la notación $S^{(\hat\phi)}(E'/K)$ aparece $E'$ porque es el dominio de $\hat\phi$; el cociente de puntos que buscamos y las funciones que evaluamos están sobre $E$. Aplicando la misma definición a $\phi$ obtenemos $S^{(\phi)}(E/K)$~\cite[Cap.~X, sección~4]{SilvermanAEC}.
 
-Y se sigue del diagrama que tenemos la sucesión exacta
+Se sigue del diagrama que tenemos la sucesión exacta
 \begin{equation*}
 0 \longrightarrow \frac{E(K)}{\hat\phi(E'(K))} 
 \longrightarrow S^{(\hat\phi)}(E'/K)
 \longrightarrow \Sha (E'/K)[\hat\phi] \longrightarrow 0
 \end{equation*}
 
-Esta sucesión era el objetivo principal de este capítulo. Como el primer grupo es un $\ZZ/n\ZZ$-módulo, solo precisamos ver la imagen de los generadores en el grupo de Selmer, y si tenemos la suerte de que la componente del Sha es trivial vamos a obtener nuestra cota óptima. También explica la información que podríamos perder en este proceso: si la componente del Sha no es trivial vamos a obtener una cota que no será óptima (y no hay forma efectiva de calcular el orden del Sha), y esto explica la falla del principio local-global en curvas elípticas. Los elementos no nulos de $\Sha(E'/K)$ son precisamente las clases de espacios homogéneos para $E'$ que tienen puntos en todos los lugares, pero ninguno global.
+Esta sucesión es el objetivo principal de este capítulo. Como el primer grupo es un $\ZZ/n\ZZ$-módulo, solo precisamos ver la imagen de los generadores en el grupo de Selmer. Si la parte $\Sha(E'/K)[\hat\phi]$ del grupo de Shafarévich--Tate es trivial, obtenemos la cota óptima. Cuando esa parte es no trivial, la cota deja de ser óptima y se manifiesta la falla del principio local-global. En general, no se conoce un método efectivo para calcular el orden del grupo de Shafarévich--Tate.
 
 \medskip
 
@@ -1490,19 +1499,18 @@ Este teorema lo vamos a demostrar usando primero las identificaciones que hicimo
 \begin{prop*}
 Al identificar $H^1(G_K,E'[\hat\phi]) \cong \KmodN$ el grupo de Selmer es
 \[
-S^{(\hat\phi)}(E'/K) = \lla [a] \in \KmodN : {[a]}_v \in \im(\alpha_v), \forall v\in M_K \rla
+S^{(\hat\phi)}(E'/K) = \lla [a] \in \KmodN : {[a]}_v \in \im(\alpha_v), \forall v\in M_K \rla,
 \]
 donde $\alpha_v$ es el mismo morfismo de descenso pero sobre $K_v$ y ${[a]}_v$ es la clase de $a$ en $K_v^\times/{(K_v^\times)}^n$, usando la inclusión $K\hookrightarrow K_v$. 
 \end{prop*}
 
-Por definición una clase $\xi \in H^1(G_K,E'[\hat\phi])$ está en el Selmer si y solo si todas sus restricciones locales $\xi_v$ están en el núcleo de $H^1(G_v,E'[\hat\phi]) \to \operatorname{WC}(E'/K_v)[\hat\phi]$, eso corresponde por exactitud a la imagen de $\delta_v$, que luego de las identificaciones son los mapas $\alpha_v$.
+Por definición una clase $\xi \in H^1(G_K,E'[\hat\phi])$ está en el grupo de Selmer si y solo si todas sus restricciones locales $\xi_v$ están en el núcleo de $H^1(G_v,E'[\hat\phi]) \to \operatorname{WC}(E'/K_v)[\hat\phi]$. Eso corresponde por exactitud a la imagen de $\delta_v$, que luego de las identificaciones son los mapas $\alpha_v$.
 
 Definamos también ahora el subconjunto de lugares donde podemos tener problemas de reducción: 
 \[
-S:=M_K^\infty \cup \lla v: v(n)>0 \rla \cup \lla v: \text{E tiene mala reducción en $v$} \rla.
+S:=M_K^\infty \cup \lla v: v(n)>0 \rla \cup \lla v: E\text{ tiene mala reducción en $v$} \rla.
 \]
-Las curvas isógenas tienen buena reducción en los mismos lugares, así que podemos definir $S$ usando $E$~\cite[Cap.~VII, corolario~7.2]{SilvermanAEC}.
-Este conjunto es finito, y veremos que fuera de $S$ la valuación de los elementos del grupo de Selmer es divisible por $n$, incluyéndolo de esta forma en el conjunto finito
+Las curvas isógenas tienen buena reducción en los mismos lugares, así que podemos definir $S$ usando una sola de ellas~\cite[corolario~VII.7.2]{SilvermanAEC}. Este conjunto es finito, y veremos que fuera de $S$ la valuación de los elementos del grupo de Selmer es divisible por $n$, incluyéndolo de esta forma en el conjunto finito
 \[
 K(S,n) := \lla [a] \in \KmodN : v(a)\equiv 0 \mod n \text{ para todo lugar } v \notin S \rla.
 \]
@@ -1516,17 +1524,17 @@ Sea $v\in M_K$ tal que $v\notin S$ y $a\in K_v^\times$ representa una clase de $
 \begin{proof}
 Recordemos que $\alpha_v(Q) \equiv f(Q) \mod {(K_v^\times)}^n$ para todo punto $Q\in E(K_v)$ distinto de $Q_0$ y $\OO$. 
 
-Como vimos en el primer capítulo, si $v \nmid n$ entonces la $n$-torsión se preserva al reducir módulo $v$, lo que nos asegura que $\bar{Q_0} \neq \bar{\OO}$ y que $f$ sigue teniendo cero y polo en $Q_0$ y $\OO$. Podemos multiplicar $f$ por una potencia $n$-ésima constante en caso de que sea necesario para que no reduzca a cero, y luego su reducción tendrá siempre divisor $n(\bar{Q_0})-n(\bar{\OO})$; y esto no afecta al morfismo de descenso.
+Como vimos en la proposicion~\ref{prop:reduccionTorsion}, si $v \nmid n$ entonces la $n$-torsión se preserva al reducir módulo $v$, lo que nos asegura que $\bar{Q_0} \neq \bar{\OO}$ y que $f$ sigue teniendo cero y polo en $Q_0$ y $\OO$. Podemos multiplicar $f$ por una potencia $n$-ésima constante en caso de que sea necesario para que no reduzca a cero, y luego su reducción tendrá siempre divisor $n(\bar{Q_0})-n(\bar{\OO})$; y esto no afecta al morfismo de descenso.
 
-Si $Q$ reduce a $\bar{Q} \neq \bar{Q_0},\bar{\OO}$ entonces $f(Q)$ es una unidad y $v(f(Q))=0$; si $Q$ reduce a $\bar{Q_0}$, entonces tomando un parámetro local $t$ (es decir $f=c_n t^n + c_{n+1} t^{n+1}\cdots$ alrededor de $Q_0$) nos queda $v(f(Q))=v(c_n) +n v(t(Q))$, y que el coeficiente principal sea una unidad en la reducción nos lo podemos asegurar por la normalización $f\circ \hat\phi = g^n$; y si reduce a $\bar{\OO}$ es el mismo argumento pero con $f = c_{-n} t^{-n} + c_{-n+1} t^{-n+1} \cdots$. 
+Si $Q$ reduce a $\bar{Q} \neq \bar{Q_0},\bar{\OO}$ entonces $f(Q)$ es una unidad y $v(f(Q))=0$; si $Q$ reduce a $\bar{Q_0}$, entonces tomando un parámetro local $t$ (es decir $f=c_n t^n + c_{n+1} t^{n+1} +\cdots$ alrededor de $Q_0$) queda $v(f(Q))=v(c_n) +n v(t(Q))$, y que el coeficiente principal sea una unidad en la reducción lo podemos asegurar por la normalización $f\circ \hat\phi = g^n$; y si reduce a $\bar{\OO}$ es el mismo argumento pero con $f = c_{-n} t^{-n} + c_{-n+1} t^{-n+1} + \cdots$. 
 \end{proof}
 
 \begin{lemma*}
-El subgrupo $K(S,n)$ es finito (si $S$ es finito).
+El subgrupo $K(S,n)$ es finito.
 \end{lemma*}
 
 \begin{proof}
-Definamos algunos elementos de teoría de números algebraica: El anillo de $S$-enteros de un cuerpo son los elementos del cuerpo $K$ que tienen valuación mayor o igual a 0 (``son enteros'') en todos los lugares fuera de $S$. Es decir que nos permitimos tener denominadores pero solo con factores en el conjunto $S$. Se denota $\OO_{K,S}$ y $\OO_{K,S}^\times$ es su grupo de unidades. Su grupo de clases, denotado $\operatorname{Cl}(\OO_{K,S})$, es el grupo de ideales fraccionarios del anillo cocientado por los principales.
+Definamos algunos elementos de teoría de números algebraica que utilizaremos solo aca: El anillo de $S$-enteros de un cuerpo son los elementos del cuerpo $K$ que tienen valuación mayor o igual a 0 (``son enteros'') en todos los lugares fuera de $S$. Es decir que nos permitimos tener denominadores pero solo con factores en el conjunto $S$. Se denota $\OO_{K,S}$ y $\OO_{K,S}^\times$ es su grupo de unidades. Su grupo de clases, denotado $\operatorname{Cl}(\OO_{K,S})$, es el grupo de ideales fraccionarios del anillo cocientado por los principales.
 
 Ahora, si $[a]\in K(S,n)$, como $v(a)\equiv 0 \mod n$ para todo $v\notin S$ entonces el ideal generado por $a$ como ideal fraccionario de $\OO_{K,S}$ será una potencia $n$-ésima: $(a)=\aaa^n$. Luego, el mapa
 \[
@@ -1562,7 +1570,7 @@ E(K)/nE(K) \cong  T/nT \oplus {\lp \ZZ/n\ZZ \rp}^r,
 \]
 donde el factor $T/nT$ va a ser conocido porque la torsión generalmente lo es, y cuando $n$ sea primo va a ser también de la forma ${\lp \ZZ/n\ZZ \rp}^t$. ¡Y $r$ es el rango que estamos buscando! También, la sucesión muestra que para esto es necesario hacer todo el análisis tanto en la curva como en su dual.
 
-Todos los grupos de esta sucesión son anulados por $n$, porque $\hat\phi\phi=[n]$ y $\phi\hat\phi=[n]$. Cuando $n=\ell$ es primo, son espacios vectoriales sobre $\FF_\ell$ y podemos trabajar con dimensiones. Para $n$ compuesto, en general solamente son módulos sobre $\ZZ/n\ZZ$.
+Todos los grupos de esta sucesión son anulados por $n$, porque $\hat\phi \circ \phi=[n]$ y $\phi\circ  \hat\phi=[n]$. Cuando $n=\ell$ es primo, son espacios vectoriales sobre $\FF_\ell$ y podemos trabajar con dimensiones. Para $n$ compuesto, en general solamente son módulos sobre $\ZZ/n\ZZ$.
 
 Entonces el resumen del procedimiento sería el siguiente: encontrar (o armar la curva a partir de) una isogenia con un núcleo cíclico, que comúnmente se obtiene a partir de un punto de torsión; identificar el espacio homogéneo asociado a la isogenia, armando la $f$ del lema~\ref{lemma:funcionDescenso}; calcular la lista de lugares de mala reducción y encontrar representantes para el conjunto $K(S,n)$; en él, identificar qué valores serán imagen de los puntos que tenemos e intentar descartar los demás con argumentos locales o aprovechándonos de la estructura de grupo. Nos queda contar cómo se hacen efectivos ciertos pasos.
 
@@ -1572,7 +1580,7 @@ Como nos interesa construir infinitas curvas de rango fijo, usaremos el descenso
 
 Si nos interesa una curva en particular, también podemos intentar mejorar la cota combinando descensos de distintos grados o haciendo descensos de orden potencia de un primo. Como comentamos previamente, esto puede ser necesario cuando $\Sha(E/K)[m]$ no es trivial y el grupo de Selmer da una cota que no es óptima para el orden de $E(K)/mE(K)$.
 
-Hay una descomposición que permite separar los factores coprimos y concentrar las cuentas en un primo por vez~\cite{Stoll2006Descent}:
+Hay una descomposición que permite separar los factores coprimos y concentrar las cuentas en un primo por vez, se puede leer en~\cite{Stoll2006Descent}:
 
 \begin{prop*}
 Si $m$ y $r$ son enteros positivos coprimos, entonces
@@ -1581,11 +1589,9 @@ S^{(mr)}(E/K)\cong S^{(m)}(E/K)\times S^{(r)}(E/K).
 \]
 \end{prop*}
 
-En consecuencia, calcular un Selmer de multiplicación se reduce a calcular los correspondientes a potencias de primos. Puede ser necesario también calcular un $\ell^2$-descenso en ciertos casos, Silverman explica estos descensos sucesivos en~\cite[Cap.~X, observación~4.11 y proposición~4.12]{SilvermanAEC}.
+En consecuencia, calcular el grupo de Selmer asociado a la multiplicación por un entero se reduce a calcular los grupos correspondientes a potencias de primos. En ciertos casos también puede ser necesario realizar un $\ell^2$-descenso. Silverman explica estos descensos sucesivos en~\cite[Cap.~X, observación~4.11 y proposición~4.12]{SilvermanAEC}.
 
-Las ventajas específicas de un grado primo $\ell$ son que el núcleo de la isogenia es cíclico, y que sus cocientes y el Selmer son espacios vectoriales sobre $\FF_\ell$. Esto permite contar dimensiones, escribir condiciones lineales en los exponentes y comparar subespacios. 
-
-En particular, de la sucesión tenemos:
+Las ventajas específicas de un grado primo $\ell$ son que el núcleo de la isogenia es cíclico y que los cocientes de puntos y el grupo de Selmer son espacios vectoriales sobre $\FF_\ell$. Esto permite contar dimensiones, escribir condiciones lineales en los exponentes y comparar subespacios. En particular, de la sucesión obtenemos
 \[
 \rg E(K)
 =\dim_{\FF_\ell}S^{(\ell)}(E/K)
@@ -1593,7 +1599,7 @@ En particular, de la sucesión tenemos:
 -\dim_{\FF_\ell}\Sha(E/K)[\ell].
 \]
 
-Para aplicar esto a una familia en el caso de tener el Selmer de cada isogenia, usaremos lo siguiente:
+Para aplicar esto a una familia cuando conocemos el grupo de Selmer de cada isogenia, usaremos la siguiente proposición.
 
 \begin{prop}\label{prop:cotaRangoSelmerIsogenias}
 Sea $\phi:E\to E'$ una isogenia de grado primo $\ell$, definida sobre el cuerpo de números $K$, y sea $\hat\phi$ su dual. Entonces
@@ -1606,7 +1612,7 @@ Sea $\phi:E\to E'$ una isogenia de grado primo $\ell$, definida sobre el cuerpo 
 -\dim_{\FF_\ell}E'(K)[\hat\phi].
 \end{aligned}
 \]
-En particular, si los dos núcleos están formados por puntos definidos sobre $K$, los dos últimos términos son un $-2$.
+En particular, si los dos núcleos están formados por puntos definidos sobre $K$, los dos últimos términos suman $-2$.
 \end{prop}
 
 \begin{proof}
@@ -1629,7 +1635,7 @@ $\dim_{\FF_\ell}E(K)/\ell E(K)=\rg E(K)+\dim_{\FF_\ell}E(K)[\ell]$. Al cancelar 
 Cada uno de los cocientes se inyecta en su grupo de Selmer, lo que da la desigualdad.
 \end{proof}
 
-Por ejemplo, si ambos núcleos son racionales y conocemos $r$ puntos independientes en cada curva de una familia, alcanza con imponer condiciones que hagan que la suma de las dimensiones de los dos Selmer sea a lo sumo $r+2$. La proposición da rango a lo sumo $r$, y los puntos conocidos dan la desigualdad contraria. Este es un objetivo concreto para las cuentas locales: no hace falta resolver todas las ecuaciones de los espacios homogéneos, sino obtener suficientes restricciones independientes.
+Por ejemplo, si ambos núcleos son racionales y conocemos $r$ puntos independientes en cada curva de una familia, alcanza con imponer condiciones que hagan que la suma de las dimensiones de los dos grupos de Selmer sea a lo sumo $r+2$. La proposición da rango a lo sumo $r$, y los puntos conocidos dan la desigualdad contraria. Este es un objetivo concreto para las cuentas locales: no hace falta resolver todas las ecuaciones de los espacios homogéneos, sino obtener suficientes restricciones independientes.
 
 \section{Espacios homogéneos asociados y obstrucciones locales}\label{sec:espaciosLocales}
 
@@ -1639,7 +1645,7 @@ Lo que nos quedó de la sección anterior es ``descartar espacios homogéneos''.
 \]
 si encontramos un lugar donde el espacio homogéneo no tiene puntos, ya podemos descartarlo del grupo de Selmer. 
 
-Cuando $n=\ell$ es primo, el Selmer es un $\FF_\ell$-subespacio de $K(S,\ell)$. Si una clase queda descartada, también queda descartado su subespacio generado, es decir todas sus potencias con exponentes $1,\ldots,\ell-1$. La clase trivial sí permanece.
+Cuando $n=\ell$ es primo, el grupo de Selmer es un $\FF_\ell$-subespacio de $K(S,\ell)$. Si una clase queda descartada, también queda descartado su subespacio generado, es decir todas sus potencias con exponentes $1,\ldots,\ell-1$. La clase trivial sí permanece.
 
 \subsection{Representantes de \texorpdfstring{$K(S,n)$}{K (S,n)}}
 
@@ -1649,12 +1655,12 @@ El primer paso es determinar una forma de representar $K(S,n)$. Si el número de
 Supongamos que $\OO_K$ tiene número de clases $1$. Sean $\pp_1,\ldots,\pp_s$ los lugares finitos de $S$, elijamos generadores $\pp_i=(\pi_i)$ y un conjunto $U$ de representantes de $\OO_K^\times/{(\OO_K^\times)}^n$. Entonces un conjunto de representantes de $K(S,n)$ es
 \[
 \lla\varepsilon\pi_1^{e_1}\cdots\pi_s^{e_s}:
-\varepsilon\in U,\quad 0\leq e_i<n\rla.
+\varepsilon\in U,\ 0\leq e_i<n\rla.
 \]
 \end{prop*}
 
 \begin{proof}
-Como el anillo $\OO_K$ es un dominio de factorización única, podemos factorizar cualquier $a\in K^\times$ como una unidad por un producto de elementos primos, permitiendo exponentes negativos. Si $[a]\in K(S,n)$, los exponentes de los primos fuera de $S$ son múltiplos de $n$, así que podemos eliminarlos dividiendo por una potencia $n$-ésima. Podemos hacer lo mismo con los múltiplos de $n$ en los exponentes de los $\pi_i$, y reducir la unidad módulo potencias $n$-ésimas. Esto da la expresión del enunciado. Dos expresiones de esa forma representan la misma clase solamente si sus exponentes coinciden y sus unidades representan la misma clase.
+Como el anillo $\OO_K$ es un dominio de factorización única, podemos factorizar cualquier $a\in K^\times$ como una unidad por un producto de elementos primos, permitiendo exponentes negativos. Si $[a]\in K(S,n)$, los exponentes de los primos fuera de $S$ son múltiplos de $n$, así que podemos eliminarlos dividiendo por una potencia $n$-ésima. Podemos hacer lo mismo con los múltiplos de $n$ en los exponentes de cada $\pi_i$, y reducir la unidad módulo potencias $n$-ésimas. Esto da la expresión del enunciado. Dos expresiones de esa forma representan la misma clase solamente si sus exponentes coinciden y sus unidades representan la misma clase.
 \end{proof}
 
 \medskip
@@ -1665,7 +1671,6 @@ Recordemos la sucesión exacta de la sección anterior:
 \longrightarrow K(S,n)\longrightarrow \operatorname{Cl}(\OO_{K,S})[n]
 \longrightarrow1.
 \]
-
 Cuando $\operatorname{Cl}(\OO_{K,S})[n]$ no es trivial, basta agrandar $S$ para que esas clases se vuelvan principales. Esto funciona porque si añadimos los primos $\mathfrak q_1,\ldots,\mathfrak q_h$ a $S$ y llamamos $S'$ al nuevo conjunto, tenemos
 \[
 \operatorname{Cl}(\OO_{K,S'})\cong
@@ -1678,18 +1683,18 @@ En efecto, los ideales de $\OO_{K,S'}$ se representan por ideales de $\OO_{K,S}$
 \]
 toda clase de $K(S,n)$ tiene un representante que es una $S'$-unidad (acá no afirmamos nada sobre $K(S',n)$). Para verlo, si $[b]\in K(S,n)$, escribimos $(b)=\aaa^n$ en $\OO_{K,S}$. La clase de $\aaa$ pertenece a $\operatorname{Cl}(\OO_{K,S})[n]$, así que al pasar a $\OO_{K,S'}$ tenemos $\aaa\OO_{K,S'}=(c)$ para algún $c\in K^\times$. Entonces $b/c^n$ es una $S'$-unidad y representa la misma clase que $b$.
 
-Si preferimos no ampliar $S$, la sucesión exacta da otra opción: para cada clase de $\operatorname{Cl}(\OO_{K,S})[n]$ elegimos un ideal $\aaa$, encontramos $a$ con $\aaa^n=(a)$ en $\OO_{K,S}$ y multiplicamos esos $a$ por representantes de las $S$-unidades módulo potencias $n$-ésimas.
+Si preferimos no ampliar $S$, la sucesión exacta da otra opción para los representantes de $K(S,n)$: para cada clase de $\operatorname{Cl}(\OO_{K,S})[n]$ elegimos un ideal $\aaa$, encontramos $a$ con $\aaa^n=(a)$ en $\OO_{K,S}$ y multiplicamos esos $a$ por representantes de las $S$-unidades módulo potencias $n$-ésimas.
 
-\begin{example}
-En el caso de $K=\QQ(\omega)$, con $\omega^2+\omega+1=0$, el anillo $\OO_K=\ZZ[\omega]$ es un dominio de factorización única. Las unidades son $\lla\pm1,\pm\omega,\pm\omega^2\rla$ y, módulo cubos, podemos representarlas por $1,\omega,\omega^2$. Como el único lugar arquimedeano de $K$ es complejo y $\CC^\times/{(\CC^\times)}^3$ es trivial, no aporta clases a $K(S,n)$.
+\begin{example}\label{ej:defEi}
+En el caso de $K=\QQ(\omega)$, el anillo $\OO_K=\ZZ[\omega]$ es un dominio de factorización única, y en particular $\operatorname{Cl}(\OO_{K,S})$ es trivial. Las unidades son $\lla\pm1,\pm\omega,\pm\omega^2\rla$ y, módulo cubos, podemos representarlas por $1,\omega,\omega^2$. Como el único lugar arquimedeano de $K$ es complejo y $\CC^\times/{(\CC^\times)}^3$ es trivial, no aporta clases a $K(S,n)$. 
 
 Tomemos en la curva $E_t$ el valor $t=(b-a)b(b+a)$ y supongamos que sus tres factores son primos, no asociados entre sí y que no dividen a $6$. El discriminante es $-432t^4$, así que podemos tomar como lugares finitos de $S$ los primos
 \[
 (1-\omega),\quad (2),\quad (b-a),\quad (b),\quad (b+a),
 \]
-donde $(1-\omega)$ es el primo sobre $3$.
+donde $(1-\omega)$ es el primo sobre $3$. El grado de la isogenia es tambien un factor del determinante, el $3$, por lo que no agrega un lugar nuevo a $S$.
 
-Los representantes de nuestro $K(S,3)$ son entonces
+Los representantes de $K(S,3)$ son entonces
 \[
 u=\omega^{e_\omega}{(1-\omega)}^{e_\lambda}2^{e_2}
 {(b-a)}^{e_-} b^{e_0} {(b+a)}^{e_+},\qquad e_i\in\lla0,1,2\rla.
@@ -1699,7 +1704,7 @@ Son $3^6$ clases, es decir, un espacio vectorial de dimensión $6$. Como los pun
 
 \subsection{De una clase de Selmer a una ecuación}
 
-Para descartar una clase necesitamos una ecuación donde podamos hacer las cuentas. Lo importante es encontrar una forma de escribir los espacios homogéneos en la que la clase aparezca como un parámetro: así hacemos la construcción una sola vez y después cambiamos ese parámetro para recorrer los candidatos.
+Para descartar una clase necesitamos una ecuación donde podamos hacer las cuentas. Lo importante es encontrar una forma de escribir los espacios homogéneos en la que la clase aparezca como un parámetro: así hacemos la construcción una sola vez, y después cambiamos ese parámetro para recorrer los candidatos.
 
 Con la función de descenso $f$ de la sección anterior esto ya se puede hacer. Si $f=g/h$ sobre $E:y^2=x^3+Ax+B$, imponer que $f(x,y)$ tenga clase $[u]$ nos lleva al sistema
 \[
@@ -1718,9 +1723,9 @@ Como explicamos al principio del capítulo, buscamos dos números a distancia $2
 \begin{equation*}
 C_u:\quad uX^3+u^{-1}Y^3+2tZ^3=0.
 \end{equation*}
-Para una curva fija, dejamos fijo $t$ y el parámetro $u$ recorre los representantes de las clases; cambiar el $t$ sería cambiar la curva elíptica. En las cuentas de esta familia seguiremos con $K=\QQ(\omega)$ y $t\in\OO_K\setminus\lla0\rla$. 
+Para una curva fija, dejamos fijo $t$ y el parámetro $u$ recorre los representantes de las clases; cambiar $t$ sería cambiar la curva elíptica. En las cuentas de esta familia seguiremos con $K=\QQ(\omega)$ y $t\in\OO_K\setminus\lla0\rla$. 
 
-Según el grado del descenso, convienen distintos tipos de ecuaciones. Por ejemplo, para los elementos del Selmer del descenso por multiplicación por $2$, $3$ y $4$ se usan, respectivamente, modelos $y^2=g(x)$ con $g$ de grado $4$, cúbicas en $\PP^2$ e intersecciones de dos cuádricas en $\PP^3$~\cite{Stoll2006Descent}.
+Según el grado del descenso, convienen distintos tipos de ecuaciones. Para los elementos de los grupos de Selmer asociados a la multiplicación por $2$, $3$ y $4$ se usan, respectivamente, modelos $y^2=g(x)$ con $g$ de grado $4$, cúbicas en $\PP^2$ e intersecciones de dos cuádricas en $\PP^3$~\cite{Stoll2006Descent}.
 
 \subsection{Las herramientas locales}
 
@@ -1734,9 +1739,9 @@ Sean $A,B,C\in K$, no todos cero, tales que $A+B+C=0$. Para cualquier primo $\pp
 Supongamos que $A$ es el único término de valuación mínima. Dividiendo por $A$ tenemos $1+B/A+C/A=0$. Las otras dos fracciones tienen valuación positiva en $\pp$, así que reducen a cero. Al reducir la igualdad queda $1=0$, una contradicción.
 \end{proof}
 
-El argumento es el mismo en $K_\pp$. Entonces, si las valuaciones hacen imposible la ecuación, descartamos también la posibilidad de soluciones locales en ese primo, que es lo que necesitamos para el Selmer. No hace falta que $\pp$ sea principal: estamos usando la valuación asociada al ideal primo.
+Lo mismo vale para coeficientes en $K_\pp$. Si las valuaciones impiden que la ecuación tenga soluciones módulo $\pp$, descartamos la clase del grupo de Selmer. Esto vale para cualquier ideal primo $\pp$, pues usamos su valuación asociada.
 
-Más generalmente, si tenemos una ecuación en $K_\pp$ podemos cancelar denominadores llevando sus coeficientes a $\OO_{K_\pp}$ con uno de ellos siendo una unidad, ahí reducir módulo $\pp$ (o alguna potencia), y sabemos que si no hay soluciones módulo $\pp^m$, no puede haber en $K_\pp$.
+Tambien, si tenemos una ecuación en $K_\pp$ podemos cancelar denominadores llevando sus coeficientes a $\OO_{K_\pp}$ con uno de ellos siendo una unidad, y ahí buscar obstrucciones por congruencias: reducir módulo $\pp$ (o alguna potencia), y si no hay soluciones módulo $\pp^m$, no puede haber en $K_\pp$.
 
 \medskip
 
@@ -1756,7 +1761,7 @@ Así obtenemos un punto $(x:y_0:z_0)$ sobre $K_\pp$. Lo mismo vale intercambiand
 \end{lemma}
 
 \begin{proof}
-Fijamos $y_0,z_0$ y definimos el polinomio $h(T)=AT^n+By_0^n+Cz_0^n$. Tenemos $h(x_0)\equiv0\pmod\pp$ y $h'(x_0)=nAx_0^{n-1}\not\equiv0\pmod\pp$. Con esto nos armaremos $x_j$ en cada potencia $\pp^j$ de modo que, como $\OO_{K_\pp}$ es completo y cada coordenada que agregamos tiene menor módulo ($\pp$-ádico), la sucesión converge a un $x$ que cumple $h(x)=0$.
+Fijamos $y_0,z_0$ y definimos el polinomio $h(T)=AT^n+By_0^n+Cz_0^n$. Tenemos $h(x_0)\equiv0\pmod\pp$ y $h'(x_0)=nAx_0^{n-1}\not\equiv0\pmod\pp$. Con esto armaremos $x_j$ en cada potencia $\pp^j$ de modo que, como $\OO_{K_\pp}$ es completo y cada coordenada que agregamos tiene menor módulo ($\pp$-ádico), la sucesión converge a un $x$ que cumple $h(x)=0$.
 
 Definimos $x_1=x_0+c_1$ tal que $c_1 \equiv 0 \pmod\pp$ y queda 
 \[
@@ -1766,18 +1771,18 @@ porque todos los términos intermedios serán divisibles por $\pp^2$. Para tener
 \[
 c_1=-\frac{h(x_0)}{h'(x_0)}.
 \]
-Como $h'(x_0)$ es una unidad y $h(x_0)\equiv 0 \pmod \pp$, el $c_1$ cumple lo que queríamos. 
+Como $h'(x_0)$ es una unidad y $h(x_0)\equiv 0 \pmod \pp$, $c_1$ cumple lo que queríamos. 
 
 Luego buscamos $x_2=x_1+c_2$, con $c_2\equiv0\pmod{\pp^2}$ tal que la congruencia valga módulo $\pp^3$. La misma cuenta nos deja
 \[
 h(x_1+c_2)\equiv h(x_1)+c_2h'(x_1)\pmod{\pp^3}.
 \]
-Como $x_1\equiv x_0\pmod\pp$, la derivada sigue siendo una unidad. Por eso elegimos $c_2=-h(x_1)/h'(x_1)$, que es divisible por $\pp^2$, y ponemos $x_2=x_1+c_2$. Así obtenemos $h(x_2)\equiv0\pmod{\pp^3}$. Siguiendo con esta lógica tenemos el valor de $x \pmod{\pp^j}$ para todo $j$, que nos determina unívocamente $x\in \OO_{K_\pp}$. Por continuidad de $h$, tenemos $h(x)=0$. Además, $x\equiv x_0\pmod\pp$, así que $(x:y_0:z_0)$ es el punto no nulo que buscábamos.
+Como $x_1\equiv x_0\pmod\pp$, la derivada sigue siendo una unidad. Por eso elegimos $c_2=-h(x_1)/h'(x_1)$, que es divisible por $\pp^2$, y ponemos $x_2=x_1+c_2$. Así obtenemos $h(x_2)\equiv0\pmod{\pp^3}$. Siguiendo con esta lógica tenemos el valor de $x \pmod{\pp^j}$ para todo $j$, que determina unívocamente $x\in \OO_{K_\pp}$. Por continuidad de $h$, tenemos $h(x)=0$. Además, $x\equiv x_0\pmod\pp$, así que $(x:y_0:z_0)$ es el punto no nulo que buscábamos.
 \end{proof}
 
-\subsection{Símbolos de residuos y relaciones lineales}\label{subsec:simbolosResiduos}
+\subsection{Símbolos de residuos}\label{subsec:simbolosResiduos}
 
-En las ecuaciones de descenso aparece una y otra vez la misma pregunta: si cierta unidad es un cuadrado, un cubo o, en general, una potencia módulo un primo. Los símbolos de residuos permiten guardar esa información de forma multiplicativa. Así, cuando el candidato es un producto de generadores, podemos calcular el símbolo de cada generador una sola vez y después trabajar solamente con sus exponentes. Para todo lo relacionado al tema se puede buscar en el libro de Lemmermeyer~\cite{Lemmermeyer2000}.
+En las ecuaciones de descenso aparece una y otra vez la misma pregunta: si cierta unidad es un cuadrado, un cubo o, en general, una potencia módulo un primo. Los símbolos de residuos permiten guardar esa información de forma multiplicativa. Así, cuando el candidato es un producto de generadores, podemos calcular el símbolo de cada generador una sola vez y después trabajar solamente con sus exponentes. Todo lo relacionado a simbolos de residuos se puede buscar en el libro de Lemmermeyer~\cite{Lemmermeyer2000}.
 
 Supongamos que $\mu_n\subset K$ y que $\pp\nmid n$. Como las raíces $n$-ésimas de la unidad siguen siendo distintas al reducir, $n$ divide a $N(\pp)-1$. Si $\beta\in\OO_K$ es coprimo con $\pp$, definimos el símbolo de residuo $n$-ésimo por
 \[
@@ -1819,9 +1824,11 @@ Sean $\beta,\gamma\in\ZZ[\omega]$ coprimos entre sí y congruentes a $1$ o $-1$ 
 \]
 \end{theorem*}
 
-Cada símbolo cúbico vale $1$, $\omega$ u $\omega^2$, que podemos resumir en un valor en $\FF_3$ correspondiente a la potencia de $\omega$, y organizar la información de cada clase del Selmer en una matriz sobre ese cuerpo, como hacen Kling y Savoie en~\cite{KlingSavoie2025} para 2-descenso en $\QQ(i)$. Esto es perfectamente replicable en el caso considerado en esta tesis, pero nos quedaremos con el análisis de una sola familia para llegar al resultado.
+Cada símbolo cúbico vale $1$, $\omega$ u $\omega^2$, que podemos resumir en un valor en $\FF_3$ correspondiente a la potencia de $\omega$, y organizar la información de cada clase del grupo de Selmer en una matriz sobre ese cuerpo, como hacen Kling y Savoie en~\cite{KlingSavoie2025} para 2-descenso en $\QQ(i)$. Esto es perfectamente replicable en el caso considerado en esta tesis, pero nos quedaremos con el análisis de una sola familia para llegar al resultado.
 
 \section{3-descenso para la familia \texorpdfstring{$E_{a,b}$}{E (a,b)}}\label{sec:nuestroCasoSeccion}
+
+Este capitulo se centra unicamente en presentar un ejemplo de 3\nbd-descenso explicito hecho sobre la familia de curvas que ya presentamos, es la aplicacion de la teoria contada en las secciones previas. La aplicacion a este caso es original.
 
 \subsection{El morfismo de descenso}\label{sec:descensoFamilia}
 
@@ -1846,9 +1853,9 @@ es el morfismo de descenso de $\hat\phi$. Su núcleo es $\hat\phi(E'_t(K))$ y su
 \end{prop}
 
 \begin{proof}
-Una posible demostración es la que dimos por encima en el inicio del capítulo, que se basa en que aislamos un $x^3$ en la ecuación. Le faltarían detalles pero es completamente válida, aunque acá vamos a dar otra demostración ``menos sacada de la galera''.
+Una posible demostración es la que dimos por encima en el inicio del capítulo, que se basa en que aislamos un $x^3$ en la ecuación. Le faltarían detalles pero es completamente válida, aunque acá vamos a dar otra demostración menos ``sacada de la galera''.
 
-La función $f=y-t$ tiene divisor $3(T_0)-3(\OO)$. En $E'_t: y^2=x^3-27t^2$, obtenemos
+La función $f=y-t$ tiene divisor $3(T_0)-3(\OO)$. En $E'_t$, obtenemos
 \[
 f\circ\hat\phi=\lp\frac{y-9t}{3x}\rp^3.
 \]
@@ -1861,7 +1868,6 @@ Para el valor en el punto $T_0$ podemos tomar $x$ como parámetro local, escribi
 
 Para facilitar el descarte de clases en el grupo de Selmer, algo importante es ver qué clases ya tenemos representadas por los puntos que conocemos.
 
-\begin{example}
 En la curva $E_{a,b}$, las clases de los puntos $T_0$ y $P$ son
 \[
 \alpha(T_0)=[{(2t)}^{-1}]=[{(2t)}^2],\qquad
@@ -1869,17 +1875,16 @@ En la curva $E_{a,b}$, las clases de los puntos $T_0$ y $P$ son
 \]
 pues $y(P)-t= -a(b-a)(b+a)-b(b-a)(b+a) =-(b-a){(b+a)}^2$ y $-1$ es un cubo. El punto $[\omega]P$ da la misma clase que $P$, porque tiene la misma coordenada $y$, y esto no es un problema: los puntos asociados por el morfismo $[\omega]$ están relacionados en el cociente $E(K)/\hat\phi (E'(K))$ de donde sale $\alpha$.
 
-En las coordenadas de los exponentes $(e_\lambda, e_\omega,e_2,e_-,e_0,e_+)$, que son base del espacio vectorial sobre $\FF_3$, tenemos
+En las coordenadas de los exponentes $(e_\lambda, e_\omega,e_2,e_-,e_0,e_+)$ definidos en~\ref{ej:defEi}, que son base del espacio vectorial sobre $\FF_3$, tenemos
 \[
 \alpha(T_0)\longleftrightarrow(0,0,2,2,2,2),\quad \text{ y } \quad
 \alpha(P)\longleftrightarrow(0,0,0,1,0,2),
 \]
 cuyas clases son visiblemente independientes. Este isomorfismo para el descenso es el que aparece en~\cite{KlingSavoie2025}, permite su enfoque matricial y simplifica la presentación.
-\end{example}
 
 \subsection{Condiciones para descartar clases de Selmer}
 
-En toda esta sección haremos las cuentas que precisamos para descartar las clases en el grupo de Selmer. Recordemos que $t=(b-a)b(b+a)$, con los tres factores primos, no asociados y coprimos con $6$. El grupo que tenemos es 
+En esta sección haremos las cuentas que precisamos para descartar las clases en el grupo de Selmer. Recordemos que $t=(b-a)b(b+a)$, con los tres factores primos, no asociados y coprimos con $6$. El grupo que tenemos es 
 \begin{equation*}
 K(S,3) = \lla u= \omega^{e_\omega}{(1-\omega)}^{e_\lambda}2^{e_2} {(b-a)}^{e_-} b^{e_0} {(b+a)}^{e_+}, e_i\in\lla0,1,2\rla \rla,
 \end{equation*}
@@ -1889,11 +1894,11 @@ u^2 X^3 + Y^3 + 2tu Z^3=0,
 \end{equation}
 donde multiplicamos por $u$ la que teníamos por conveniencia.
 
-Recordemos que ahora nuestro objetivo es probar que, para ciertas clases $u$, existe algún primo $\pp$ para el cual la ecuación de descenso no tiene soluciones en $K_\pp$. Con esto descartamos a $u$ del Selmer. En cada primo podemos elegir un $u\in \KmodT$ con $v_\pp(u)\in\lla 0,1,2 \rla$, de modo que los coeficientes sean enteros localmente.
+Recordemos que ahora nuestro objetivo es probar que, para ciertas clases $u$, existe algún primo $\pp$ para el cual la ecuación de descenso no tiene soluciones en $K_\pp$. Con esto descartamos la clase $u$ del grupo de Selmer. En cada primo podemos elegir un $u\in \KmodT$ con $v_\pp(u)\in\lla 0,1,2 \rla$, de modo que los coeficientes sean enteros localmente.
 
 \subsubsection*{Eliminar el primo sobre 3}\label{ej:eliminarLambda}
 
-Primero eliminamos de $u$ el $1-\omega$, porque no divide a $2t$. Nuestro $\pp$ será $(1-\omega)$, con lo que tenemos $v_\pp(2t)=0$ y $v_\pp(u)=e_\lambda$. Vamos a usar el lema~\ref{lem:minimoValuaciones}, ya que las valuaciones de cada término de~\eqref{eq:cubicaIntegral} son
+Primero eliminamos de $u$ el factor $1-\omega$, porque no divide a $2t$. Nuestro $\pp$ será $(1-\omega)$, con lo que tenemos $v_\pp(2t)=0$ y $v_\pp(u)=e_\lambda$. Vamos a usar el lema~\ref{lem:minimoValuaciones}, ya que las valuaciones de cada término de~\eqref{eq:cubicaIntegral} son
 \[
 2e_\lambda+3v_\pp(X),\qquad 3v_\pp(Y),\qquad e_\lambda+3v_\pp(Z).
 \]
@@ -1909,9 +1914,9 @@ donde $\eta$ y $\varepsilon$ son la parte que no contiene $\pp$. Por esto últim
 \[
 \pi^{2r}\varepsilon^2X^3+Y^3+\pi^{r+1}\eta\varepsilon Z^3=0.
 \]
-Es importante recordar toda esta notación si se desea seguir el argumento con todas sus cuentitas.
+Es importante recordar esta notación si se desea seguir el argumento con todas sus cuentitas.
 
-Veamos primero el caso $r=0$. La reducción da ${\overline\varepsilon}^2 X^3+Y^3 \equiv 0 \pmod\pp$. No pueden ser ambos $X$ e $Y$ divisibles por $\pp$ porque en ese caso $Z$ tendría que ser la unidad, y volviendo a la ecuación original las valuaciones de los términos quedarían siendo al menos 3 las primeras dos y 1 la última, haciendo imposible que sumen 0. Entonces, como ambos $X$ e $Y$ son unidades (para que valga la ecuación reducida) entonces el ${\overline\varepsilon}^2$ debe ser un cubo en ${(\OO_K/\pp)}^\times$, o lo mismo $\overline\varepsilon$.
+Veamos primero el caso $r=0$. La reducción da ${\overline\varepsilon}^2 X^3+Y^3 \equiv 0 \pmod\pp$. No pueden ser ambos $X$ e $Y$ divisibles por $\pp$ porque en ese caso $Z$ tendría que ser la unidad, y volviendo a la ecuación original las valuaciones de los términos quedarían siendo al menos 3 las primeras dos y 1 la última, haciendo imposible que sumen 0. Entonces, como ambos $X$ e $Y$ son unidades (para que valga la ecuación reducida) entonces ${\overline\varepsilon}^2$ debe ser un cubo en ${(\OO_K/\pp)}^\times$, o lo mismo $\overline\varepsilon$.
 
 Con esta misma lógica para los otros dos casos obtenemos:
 
@@ -1930,7 +1935,7 @@ $2$ & $\overline{\eta\varepsilon}$ es un cubo \\
 \end{prop}
 
 \begin{proof}
-El caso $r=0$ lo vimos arriba. Si $r=1$, como queda $Y^3\equiv 0 \pmod\pp$, podemos escribir $Y=\pi Y_1$ y eliminar de toda la ecuación un $\pi^2$ para obtener 
+El caso $r=0$ lo vimos arriba. Si $r=1$, como queda $Y^3\equiv 0 \pmod\pp$, podemos escribir $Y=\pi Y_1$ y eliminar de la ecuación un $\pi^2$ para obtener 
 \[
 \varepsilon^2X^3+\pi Y_1^3+\eta\varepsilon Z^3=0.
 \]
@@ -1942,7 +1947,7 @@ Si $r=2$, también $Y=\pi Y_1$, y al dividir por $\pi^3$ obtenemos
 \]
 Si $Z$ fuera divisible por $\pi$, también lo sería $Y_1$; $X$ sería una unidad y el primer término tendría valuación $1$, frente a valuaciones al menos $3$ de los otros dos. Por lo tanto $Z$ es una unidad y ${(Y_1/Z)}^3\equiv - \overline{\eta\varepsilon}\pmod\pp$.
 
-Para ver que es suficiente basta seguir el desarrollo en el otro sentido. Por ejemplo para $r=0$ y un $y^3=-\varepsilon^2$ (como tiene solución al reducir, por Hensel tiene solución en $K_\pp$) ponemos $X=1$, $Y=y$, $Z=0$ y cumple la ecuación.
+Para ver que es suficiente basta seguir el desarrollo en el otro sentido. Por ejemplo, para $r=0$ e $y^3=-\varepsilon^2$ (como tiene solución al reducir, por Hensel tiene solución en $K_\pp$), ponemos $X=1$, $Y=y$, $Z=0$ y cumple la ecuación.
 \end{proof}
 
 \begin{remark*}
@@ -1992,7 +1997,7 @@ Por otro lado, $b+a\equiv-(b-a)\pmod b$ y $-1$ es un cubo, así que
 \[
 \cub{b+a}{b}=\cub{b-a}{b}=\rho.
 \]
-Y dar vuelta los símbolos es lo mismo por reciprocidad.
+Y los símbolos invertidos son iguales por reciprocidad.
 
 \subsubsection*{Los símbolos de la unidad}\label{subsec:simbolosOmega}
 
@@ -2003,9 +2008,12 @@ Para los símbolos que faltan escribimos
 \cub{\omega}{b+a}=\omega^{k_+}.
 \]
 Estos exponentes se definen como $\cub{\omega}{\pi}=\omega^{(N(\pi)-1)/3}$; entonces, por la ley del paralelogramo, tenemos
-\[
-k_-+k_0+k_+ \equiv\frac{N(b-a)+N(b)+N(b+a)-3}{3}=\frac{3N(b)+2N(a)-3}{3}\equiv0\pmod3.
-\]
+\begin{multline*}
+k_- + k_+ + k_0 \equiv
+\frac{N(b-a)+N(b+a)+N(b)-3}{3}\\
+=\frac{2N(b)+2N(a)+N(b)-3}{3}
+=\frac{3N(b)+2N(a)-3}{3}\equiv0\pmod{3}.
+\end{multline*}
 Donde la última congruencia sale de que $N(b)\equiv1\pmod3$ por ser $b\equiv \pm 1 \pmod3$ y $N(a)\equiv0\pmod9$ porque $a \equiv0\pmod3$.
 
 \subsection*{Relaciones entre los símbolos}
@@ -2051,7 +2059,7 @@ y la condición es
 \subsection{Restricciones sobre los exponentes}
 
 Vamos a combinar las tres condiciones anteriores con la que obtuvimos en $2$ para reducir los candidatos. Ya sabemos que $e_\lambda=0$; reunamos las ecuaciones que tenemos hasta ahora:
-\begin{enumerate}[label=(\alph*),ref=\alph*] %chktex 36
+\begin{enumerate}[label=(\roman*).,ref=\roman*] %chktex 36
     \item\label{eq:a} ${(\delta\rho)}^{2e_-}=\omega^{k_-e_\omega}\delta^{e_2+e_+}\rho^{e_0+e_+}$.
     \item\label{eq:b} ${(\delta\rho^2)}^{e_0}=\omega^{k_0e_\omega}\delta^{e_2}\rho^{e_-+e_+}$.
     \item\label{eq:c} ${(\delta\rho)}^{2e_+}=\omega^{k_+e_\omega}\delta^{e_2+e_-}\rho^{e_0+e_-}$.
@@ -2099,7 +2107,7 @@ En consecuencia, $\Sha(E'_t/K)[\hat\phi]=0$ y $\rg E_t(K)=2$.
 \end{theorem}
 
 \begin{proof}
-Las restricciones que encontramos dejan un espacio de dimensión 2 y la imagen de los puntos que tenemos nos lo realiza. La afirmación sobre $\Sha$ se sigue de la sucesión exacta corta. Por el isomorfismo entre los grupos de Selmer y por el hecho de que los núcleos de las isogenias están definidos sobre $K$, la cota que probamos del rango de la curva en~\ref{prop:cotaRangoSelmerIsogenias} nos queda:
+Las restricciones que encontramos dejan un espacio de dimensión 2 y la imagen de los puntos que tenemos lo realiza. La afirmación sobre el grupo $\Sha$ se sigue de la sucesión exacta corta. Por el isomorfismo entre los grupos de Selmer y por el hecho de que los núcleos de las isogenias están definidos sobre $K$, la cota que probamos del rango de la curva en la proposición~\ref{prop:cotaRangoSelmerIsogenias} queda:
 \[
 \rg E_t(K)\leq2+2-1-1=2,
 \]
@@ -2110,7 +2118,7 @@ que junto con los dos puntos independientes tenemos la igualdad.
 Por otro lado, $t$ tiene valuación $1$ en cada uno de sus tres primos, así que la proposición~\ref{prop:torsionEt} da torsión $\ZZ/3\ZZ$. El punto $P=(a^2-b^2,a(a^2-b^2))$ tiene coordenada $x\neq0$, de modo que no es de torsión. Por la proposición~\ref{prop:omegaIndependencia}, $P$ y $[\omega]P$ son independientes y dan rango al menos $2$. Por lo tanto el rango es exactamente $2$.
 \end{proof}
 
-Para completar la presentación de la curva comentemos que la torsión es necesariamente $\ZZ/3\ZZ$ por la proposición~\ref{prop:torsionEt} y que $t$ visto módulo cubos no es ni 1 ni 4, si se quiere por su valuación 1 en el primo $b$. También que podemos fijar $\delta=\omega$ y $b\equiv 1 \pmod 3$ para elegir algún  caso de los posibles, y entonces los primos $b-a,b$ y $b+a$ quedan congruentes a $4+3\omega$ módulo 6.
+Para completar la presentación de la curva comentemos que la torsión es necesariamente $\ZZ/3\ZZ$ por el corolario~\ref{cor:parametrosTorsionGenuina}. También que podemos fijar $\delta=\omega$ y $b\equiv 1 \pmod 3$ para elegir algún  caso de los posibles, y entonces los primos $b-a,b$ y $b+a$ quedan congruentes a $4+3\omega$ módulo 6.
 
 Ahora, una vez que nos aseguramos que estas curvas tienen rango exactamente 2, vamos a querer probar que hay infinitas de ellas. Para esto vamos a ver que existen infinitos primos en $\OO_K$ con las condiciones que impusimos.
 
@@ -2123,21 +2131,21 @@ La mayoría de los resultados del capítulo son originalmente cuantitativos, per
 
 \section{Patrones lineales}
 
-Un punto de partida para esta sección puede ser el teorema de Dirichlet que nos dice:
+Un punto de partida para esta sección es el teorema de Dirichlet que nos dice:
 
 \begin{theorem*}[Dirichlet, 1837]
 Dados $a,b\in\ZZ$ coprimos, existen infinitos primos congruentes a $a$ módulo $b$.
 \end{theorem*}
 
-La pregunta que surge naturalmente de esto es:
+Una pregunta que surge naturalmente de esto es:
 
 \begin{conjecture*}[Dickson, 1904]
-Dadas formas lineales afines distintas $a_i +b_i n$ tales que $b_i > 0$ y son coprimos con $a_i$ para todo $i$ y que para todo primo $p$ haya un valor de $n$ donde todas sean coprimas con $p$, entonces existen infinitos enteros $n$ para los cuales $a_i+b_i n$ es primo para todo $i$.
+Dadas formas lineales afines distintas $a_i +b_i n$ con $b_i > 0$ y coprimo con $a_i$ para todo $i$ y que para todo primo $p$ haya un valor de $n$ donde todas sean coprimas con $p$, entonces existen infinitos enteros $n$ para los cuales $a_i+b_i n$ es primo para todo $i$.
 \end{conjecture*}
  
 Esta conjetura sigue evidentemente abierta, ya que por ejemplo las formas lineales $n$ y $n+2$ cumplen las hipótesis y Dickson predice que entonces existen infinitos primos gemelos. Pero es un gran punto de partida para el desarrollo de mucha teoría posterior y existen casos probados. 
 
-Antes de continuar, es importante mencionar que existen muchas versiones cuantitativas, tanto de las conjeturas como de los resultados. Principalmente está la de Hardy--Littlewood que da un estimado de la cantidad de primos que se pueden representar con desplazamientos fijos admisibles (como si para Dickson fuese $b_i=1$ para todo $i$), y generalizaciones. No nos interesan \emph{por ahora} estos resultados: nos conformamos con la existencia.
+Antes de continuar, es importante mencionar que existen muchas versiones cuantitativas, tanto de las conjeturas como de los resultados. Una de ellas es la de Hardy--Littlewood, que da un estimado de la cantidad de primos que se pueden representar con desplazamientos fijos admisibles (el caso de la conjetura de Dickson en que $b_i=1$ para todo $i$), y generalizaciones. No nos interesan \emph{por ahora} estos resultados: nos conformamos con la existencia.
 
 \subsection*{Resultados sobre $\ZZ$}
 
@@ -2164,7 +2172,7 @@ Y la generalización de esto a cuerpos de números por Kai será nuestro teorema
 
 Ahora vamos a trabajar sobre un cuerpo de números $K$ con primos de $\OO_K$. El antecedente es un teorema de Mitsui de 1956 que es un análogo al teorema de Dirichlet: si tenemos un ideal $\bbb \trianglelefteq \OO_K$ no nulo y un elemento $\alpha \in \OO_K$ coprimo con $\bbb$ entonces la clase de $\alpha$ módulo $\bbb$ contiene infinitos primos. 
 
-El primer resultado relacionado a formas lineales es un resultado de Tao donde adapta su resultado con Green a constelaciones de $\ZZ[i]$. Una constelación es un conjunto de la forma $\beta+k\mathcal{V}$ donde tenemos $\mathcal{V}$ un conjunto finito de $\OO_K$, una dilatación entera $k\in\ZZ$ y un desplazamiento $\beta \in \OO_K$. 
+El primer resultado relacionado a formas lineales es un resultado de Tao donde adapta su resultado con Green a constelaciones de $\ZZ[i]$. Una \emph{constelación} es un conjunto de la forma $\beta+k\mathcal{V}$ donde tenemos $\mathcal{V}$ un conjunto finito de $\OO_K$, una dilatación entera $k\in\ZZ$ y un desplazamiento $\beta \in \OO_K$. 
 
 \begin{theorem*}[Tao, 2006]
 Fijado $\mathcal{V}$ subconjunto finito de $\ZZ[i]$, existen infinitas constelaciones
@@ -2184,7 +2192,7 @@ Sea $A$ un subconjunto de los elementos primos de $\OO_K$ de densidad relativa s
 y sus elementos no son asociados dos a dos.
 \end{theorem*}
 
-Finalmente, Kai generalizó el teorema de Green--Tao--Ziegler a cuerpos de números en un artículo de 2023, revisado en 2026, que aún no está publicado. Este resultado engloba a todos los anteriormente mencionados y es el que usaremos más adelante. También es el utilizado en los últimos dos trabajos de Zywina. El resultado está en~\cite{Kai2026Patrones}, y también es importante mencionar que se presenta con su versión cuantitativa allí.
+Finalmente, Kai generalizó el teorema de Green--Tao--Ziegler a cuerpos de números en un preprint de 2023, revisado en 2026, que aún no está publicado. Este resultado engloba a todos los anteriormente mencionados y es el que usaremos más adelante. También es el utilizado en los últimos dos trabajos de Zywina. El resultado está en~\cite{Kai2026Patrones}, y también es importante mencionar que se presenta con su versión cuantitativa allí.
 
 \begin{theorem*}[Kai, 2023]
 Consideremos las formas lineales afines
@@ -2232,7 +2240,7 @@ Esta es la versión que utiliza Zywina en su último trabajo~\cite{Zywina2026Sma
 
 \medskip
 
-Después, en la siguiente proposición, Kai agrega el hecho de que los caracteres en los primos que quedan vamos a poder conocerlos en función de las condiciones elegidas. Si $(\pp_i)$ es el primo que divide a $\lambda-e_i\mu$, su morfismo de Frobenius en una extensión cíclica no ramificada fuera de $S$ queda determinado por los valores en $S$ y los lugares arquimedeanos. En particular, si $\mu_\ell\subset K$ y $L=K(\sqrt[\ell]{c})$ para un $c\in K^\times$ fijo, esto permite controlar símbolos de la forma ${\lp\frac{c}{\pp_i}\rp}_\ell$ mediante condiciones locales compatibles sobre $(\lambda,\mu)$. Para esto hay que incluir en $S$ también los primos sobre $\ell$ y los que dividen a $c$.
+Después, en el siguiente resultado, Kai agrega el hecho de que los caracteres en los primos que quedan vamos a poder conocerlos en función de las condiciones elegidas. Si $(\pp_i)$ es el primo que divide a $\lambda-e_i\mu$, su morfismo de Frobenius en una extensión cíclica no ramificada fuera de $S$ queda determinado por los valores en $S$ y los lugares arquimedeanos. En particular, si $\mu_\ell\subset K$ y $L=K(\sqrt[\ell]{c})$ para un $c\in K^\times$ fijo, esto permite controlar símbolos de la forma ${\lp\frac{c}{\pp_i}\rp}_\ell$ mediante condiciones locales compatibles sobre $(\lambda,\mu)$. Para esto hay que incluir en $S$ también los primos sobre $\ell$ y los que dividen a $c$. Esto no llegamos a usarlo, ya que el analisis de simbolos entre nuestros elementos lo hicimos manualmente y de ahí obtuvimos las condiciones de congruencia, pero la lógica hubiese sido análoga y dado el mismo resultado. Igualmente es interesante mencionarlo ya que es una herramienta más a disposicion.
 
 Vamos a usar la proposición en un ejemplo, que luego será parte del resultado final:
 
@@ -2250,7 +2258,7 @@ Lo último no hace falta realmente, podemos garantizar que dos curvas obtenidas 
 
 \section{Patrones polinómicos}
 
-Realmente la mayoría de casos se pueden cubrir con patrones lineales, pero puede haber casos donde esto no alcance. El caso donde ocurre esto, detallado abajo, usa el siguiente teorema:
+La mayoría de casos se pueden cubrir con patrones lineales, pero puede haber casos donde esto no alcance. El caso donde ocurre esto, detallado abajo, usa el siguiente teorema:
 
 \begin{theorem*}[Tao--Ziegler, 2008]\label{thm:taoZiegler}
 Sean $P_1,\ldots,P_r\in\ZZ[T]$ polinomios distintos con $P_i(0)=0$. Todo subconjunto de los primos de densidad relativa superior positiva contiene infinitos patrones
@@ -2322,10 +2330,10 @@ Si nos interesa que la forma cuadrática tenga coeficientes enteros arbitrarios 
 Para toda forma cuadrática definida positiva con coeficientes enteros y de 3 o más variables, existe una constante a partir de la cual todo primo que la forma represente sobre $\ZZ_p$ para todo $p$ va a ser representado sobre $\ZZ$.
 \end{theorem*}
 
-Juntamos todo en un resultado por comodidad pero: para formas de cinco variables o más el resultado es de Tartakowsky~\cite{Tartakowsky1929II}, para cuatro de Kloosterman~\cite{Kloosterman1926QuadraticForms} y para tres de Duke y Schulze-Pillot~\cite{DukeSchulzePillot1990}. También son para representación de enteros pero con distintas restricciones, que podemos evitar presentándolos solo para primos. Para formas no degeneradas de 4 o más variables podemos cambiar la condición de definida positiva por indefinida y vale también el resultado, incluso sin una cota inferior. Este último resultado es de Siegel y se puede encontrar en~\cite{Siegel1951Indefinite}. Una exposición de estos resultados y de sus distintas hipótesis puede encontrarse en~\cite{Hanke2004TernaryQuadraticForms}.
+Juntamos todo en un resultado por comodidad pero: para formas de cinco variables o más el resultado es de Tartakowsky~\cite{Tartakowsky1929II}, para cuatro de Kloosterman~\cite{Kloosterman1926QuadraticForms} y para tres de Duke y Schulze-Pillot~\cite{DukeSchulzePillot1990}. Son resultados de representación de enteros por formas cuadraticas pero con distintas restricciones, que podemos evitar presentándolos solo para primos. Para formas no degeneradas de 4 o más variables podemos cambiar la condición de ser definida positiva por indefinida y vale también el resultado, incluso sin una cota inferior. Este último resultado es de Siegel y se puede encontrar en~\cite{Siegel1951Indefinite}. Una exposición de estos resultados y de sus distintas hipótesis puede encontrarse en~\cite{Hanke2004TernaryQuadraticForms}.
 
 \begin{remark*}
-La condición de representar a $n$ en $\ZZ_p$ realmente no es difícil de chequear. Por ejemplo, podemos usar que la ecuación $\alpha x^2 + \beta y^2 = \gamma$ tiene solución en $\FF_p$ para todo $\alpha, \beta \in \FF_p^\times$ y $\gamma\in \FF_p$, y luego el lema de Hensel, que nos dice que eso nos garantiza una solución sobre $\ZZ_p$ siempre que alguna derivada parcial no se anule módulo $p$ en la solución (para usarlo, esto obliga a descartar el primo 2, como siempre, y a considerar una variable más).
+La condición de representar a $n$ en $\ZZ_p$ realmente no es difícil de chequear. Por ejemplo, podemos usar que la ecuación $\alpha x^2 + \beta y^2 = \gamma$ tiene solución en $\FF_p$ para todo $\alpha, \beta \in \FF_p^\times$ y $\gamma\in \FF_p$, y luego el lema de Hensel nos dice que eso nos garantiza una solución sobre $\ZZ_p$ siempre que alguna derivada parcial no se anule módulo $p$ en la solución (para usarlo, esto obliga a descartar el primo 2, como siempre, y a considerar una variable más).
 
 Para usar el resultado, si tenemos una forma cuadrática sobre $\ZZ$ entonces esa forma representa a todos los enteros sobre $\ZZ_p$ para todos los primos impares $p$ donde la reducción diagonalizada tenga al menos tres coeficientes no nulos. Bastan tres variables en este argumento ya que dos nos garantizan representabilidad cuando fijamos la otra en 1 y luego la tercera nos garantiza que la derivada no sea nula. Lo que restará ver individualmente serán los finitos primos que quedaron.
 \end{remark*}
@@ -2374,7 +2382,7 @@ u^2+v^4=N_{\QQ(i)/\QQ}(u+iv^2).
 
 \chapter{Una familia de curvas elípticas con \texorpdfstring{$j=0$}{j=0} sobre \texorpdfstring{$\QQ(\omega)$}{Q(omega)} de rango 2}\label{cap:result} % chktex 36
 
-En este capítulo juntaremos todo lo que fuimos haciendo a modo de ejemplo para armar un único resultado. Iremos presentándolo con sus deducciones para que sea un capítulo autocontenido pero todo fue hecho previamente y la teoría necesaria para entender cada paso se encuentra en los capítulos anteriores. El objetivo es probar lo siguiente:
+En este capítulo juntaremos todo lo que fuimos haciendo a modo de ejemplo para demostrar con ello el teorema principal. Iremos presentándolo con sus deducciones para que sea un capítulo autocontenido, pero todo fue hecho previamente y la teoría necesaria para entender cada paso se encuentra en los capítulos anteriores. El objetivo es probar lo siguiente:
 
 \begin{theorem}\label{thm:elTeo}
 Existen infinitas curvas elípticas genuinamente definidas sobre $\QQ(\omega)$, no isomorfas, con $j$-invariante $0$ y grupo de Mordell--Weil isomorfo a
@@ -2400,26 +2408,26 @@ Más aún, dos curvas de esta forma con parámetros que generen conjuntos de ide
 \end{prop}
 
 \begin{proof}
-En primera instancia nos interesaba (pensando en el teorema previo) trabajar con las curvas de $j$\nbd-invariante igual a 0, por lo que partimos de las de la forma $y^2=x^3+d$. Luego, para realizar un 3\nbd-descenso impusimos la condición de que haya un punto de torsión de orden 3 con $d=t^2$ y el punto $(0,t)$. Para que el grupo de torsión sea únicamente $\ZZ /3\ZZ$ precisamos que $t$ no sea ni un cubo ni 4 veces un cubo, y eso lo tendremos al especializarlo. Estas condiciones se explican en la proposición~\ref{prop:torsionEt}.
+Partimos de la curva $y^2=x^3+d$\footnote{En primera instancia nos interesaban para tener la condicion de $j$\nbd-invariante igual a 0, pensando en el teorema principal.}. Luego, para realizar un 3\nbd-descenso imponemos la condición de que haya un punto de torsión de orden 3 con $d=t^2$ y el punto $(0,t)$. Para que el grupo de torsión sea únicamente $\ZZ /3\ZZ$ precisamos que $t$ no sea ni un cubo ni 4 veces un cubo, y eso lo tendremos al especializar. Estas condiciones se explican en la proposición~\ref{prop:torsionEt}.
 
-Antes de buscar un punto que no sea de torsión, observemos que, como la curva permite el isomorfismo $[\omega](x,y)=(\omega x,y)$ y que está definido sobre nuestro cuerpo, el grupo $E(\QQ(\omega))$ va a ser un $\ZZ[\omega]$\nbd-módulo; y por su acción en los puntos independientes esto implica que el rango de la curva es necesariamente par. Ahora sí, para que la curva sea de rango 2 elegimos $t=k^2-1$ y nos aseguramos el punto $(k^2-1, k(k^2-1))$. 
+Antes de buscar un punto que no sea de torsión, observemos que, como la curva permite el isomorfismo $[\omega](x,y)=(\omega x,y)$, que está definido sobre nuestro cuerpo, el grupo $E(\QQ(\omega))$ va a ser un $\ZZ[\omega]$\nbd-módulo; y por su acción en los puntos independientes esto implica que el rango de la curva es necesariamente par por la proposicion~\ref{prop:omegaIndependencia}. Ahora sí, para que la curva sea de rango 2 elegimos $t=k^2-1$ y nos aseguramos el punto $(k^2-1, k(k^2-1))$. 
 
-Nos resta elegir correctamente valores de $k$ para acotar el rango superiormente, y como esto lo haremos con el método de descenso necesitamos un modelo entero de la curva $E_k$ (por ahora era $k\in \QQ(\omega)$). Si $k=a/b$ con $a,b\in \OO_{\QQ(\omega)}$ entonces la curva nos queda
+Resta elegir correctamente valores de $k$ para acotar el rango superiormente, y como esto lo haremos con el método de descenso necesitamos un modelo entero de la curva $E_k$ (por ahora era $k\in \QQ(\omega)$). Si $k=a/b$ con $a,b\in \OO_{\QQ(\omega)}$ entonces la curva queda
 \[
 E_{a,b}:y^2=x^3+\lp (b-a)b(b+a)\rp^2.
 \] 
 
-Ahora sí, imponiendo la condición de que los 3 números $b-a$, $b$ y $b+a$ generen ideales primos distintos congruentes a $4+3\omega$ módulo 6, obtenemos una cota superior para el grupo de Selmer que nos asegura rango 2 por el análisis hecho en la sección~\ref{sec:nuestroCasoSeccion}.
+Ahora sí, imponiendo la condición de que los 3 números $b-a$, $b$ y $b+a$ generen ideales primos distintos congruentes a $4+3\omega$ módulo 6, obtenemos una cota superior para el grupo de Selmer que asegura rango 2 por el análisis hecho en la sección~\ref{sec:nuestroCasoSeccion}.
 
-Para finalizar mencionemos lo que nos quedó suelto. Sabemos que, como el primo $b$ divide una única vez a $t$, tenemos la certeza de que no puede caer en otra clase de torsión que no sea la señalada. También por las congruencias que elegimos para los primos y el hecho de que son distintos, el corolario~\ref{cor:parametrosTorsionGenuina} nos asegura que la curva está definida genuinamente sobre $\QQ(\omega)$ y que dos de ellas no serán isomorfas. La condición de ``conjunto de ideales distintos'' refiere a que cambiar $a$ por $-a$ genera las mismas curvas porque permuta los ideales, y queremos descartar esa posibilidad.
+Para finalizar sabemos que, como el primo $b$ divide una única vez a $t$, no puede caer en otra clase de torsión que no sea la señalada. También por las congruencias que elegimos para los primos y el hecho de que son distintos, el corolario~\ref{cor:parametrosTorsionGenuina} nos asegura que la curva está definida genuinamente sobre $\QQ(\omega)$ y que dos de ellas no serán isomorfas. La condición de ``conjunto de ideales distintos'' refiere a que cambiar $a$ por $-a$ genera las mismas curvas porque permuta los ideales, y queremos descartar esa posibilidad.
 \end{proof}
 
 \begin{proof}[Demostración del teorema~\ref{thm:elTeo}]
 Por la proposición~\ref{prop:laProp} tenemos curvas genuinamente definidas sobre $\QQ(\omega)$ con el grupo de Mordell--Weil que queremos, y sabemos que no serán isomorfas entre sí. 
 
-Para tener infinitos casos vamos a usar el resultado de Kai que nos garantiza la existencia de infinitos primos de un cuerpo de números con ciertas condiciones de congruencia prefijadas siempre que sean compatibles. El desarrollo de esta aplicación del resultado se hace en~\ref{ej:kaiMiCaso}. Reproduciremos acá el argumento principal, que utiliza la proposición~13.2 del artículo~\cite{Kai2026Patrones}:
+Para tener infinitos casos vamos a usar el resultado de Kai que nos garantiza la existencia de infinitos primos de un cuerpo de números con ciertas condiciones de congruencia prefijadas siempre que sean compatibles. El desarrollo de esta aplicación del resultado se hace en el ejemplo~\ref{ej:kaiMiCaso}. Reproduciremos acá el argumento principal, que utiliza la proposición~13.2 del artículo~\cite{Kai2026Patrones}:
 
-Dados un cuerpo de números $K$, un conjunto finito $S$ de ideales primos de $\OO_K$ y elementos distintos $e_1, \ldots, e_r \in \OO_K[S^{-1}]$; podemos fijar para cada uno de los primos $\pp$ de $S$ un par $(\lambda_\pp,\mu_\pp)$ y potencias $n_\pp, n_\pp'$; y van a existir infinitos pares $(\lambda,\mu)$ que cumplen las congruencias $\lambda\equiv \lambda_\pp \pmod{\pp^{n_\pp}}$, $\mu\equiv \mu_\pp \pmod{\pp^{n_\pp'}}$, y tales que todos los elementos $\lambda - e_i\mu$ serán primos en $\OO_K[S^{-1}]$. También podemos acotar el valor de $\lambda/\mu$ en todo lugar arquimedeano y dar condiciones más específicas de congruencia como un abierto de $K_\pp^2$ para $(\lambda_\pp , \mu_\pp)$, pero no nos hacen falta.
+Dados un cuerpo de números $K$, un conjunto finito $S$ de ideales primos de $\OO_K$ y elementos distintos $e_1, \ldots, e_r \in \OO_K[S^{-1}]$; podemos fijar para cada uno de los primos $\pp$ de $S$ un par $(\lambda_\pp,\mu_\pp)$ y potencias $n_\pp, n_\pp'$; y van a existir infinitos pares $(\lambda,\mu)$ que cumplen las congruencias $\lambda\equiv \lambda_\pp \pmod{\pp^{n_\pp}}$, $\mu\equiv \mu_\pp \pmod{\pp^{n_\pp'}}$, y tales que todos los elementos $\lambda - e_i\mu$ serán primos en $\OO_K[S^{-1}]$. 
 
 Con eso, si fijamos las condiciones de que nuestros parámetros $a$ y $b$ sean
 \begin{align*}
@@ -2433,7 +2441,7 @@ a &\equiv 0 \pmod{6},
 \end{align*}
 y elegimos $e_1=-1$, $e_2=0$ y $e_3=1$, nos queda que los valores $b-a, b$ y $b+a$ representan infinitos primos no asociados. Como $a\equiv 0 \pmod{6}$ entonces los tres tendrán la misma clase que $b$ módulo $6$, que es la que necesitamos para la proposición: $4+3\omega$.
 
-Como el resultado de Kai nos garantiza infinitos pares que dan primos no asociados, vamos a tener las infinitas curvas demostrando el teorema. Acá nos falta mencionar que cambiar $a$ por $-a$ nos da la misma curva, pero igualmente tenemos la infinitud que nos interesa.
+Como el resultado de Kai garantiza infinitos pares que dan primos no asociados, vamos a tener las infinitas curvas demostrando el teorema. Acá falta mencionar que cambiar $a$ por $-a$ da la misma curva, pero igualmente tenemos la infinitud que nos interesa.
 \end{proof}
 
 
@@ -2441,7 +2449,7 @@ Como el resultado de Kai nos garantiza infinitos pares que dan primos no asociad
 
 \subsection*{El simple}
 
-Un ejemplo cómodo es tomar $b=4+3\omega$ y $a=6$ que casualmente hace que $b-a = -2+3\omega$, $b$ y $b+a = 10+3\omega$ sean primos: sus normas son respectivamente $19$, $13$ y $79$. Entonces nuestros objetos nos quedan:
+Un ejemplo cómodo es tomar $b=4+3\omega$ y $a=6$, que casualmente hace que $b-a = -2+3\omega$, $b$ y $b+a = 10+3\omega$ sean primos: sus normas son respectivamente $19$, $13$ y $79$. Entonces nuestros objetos quedan:
 \[
 t= (-2+3\omega)(4+3\omega)(10+3\omega) = -161-72\omega, \qquad t^2=20737+18000\omega;
 \]
@@ -2492,7 +2500,7 @@ Para $u=2$, como $2ut=2^2(-161-72\omega)= -(644+288\omega)$, el espacio asociado
 \[
 4X^3+Y^3-(644+288\omega)Z^3=0.
 \]
-Este espacio no debería tener puntos sobre $K_{(b)}$ porque vimos que el $2$ no debería ser un cubo módulo $b$. En efecto, nuestro $b$ tiene norma $13$ y 
+Este espacio no debería tener puntos sobre $K_{(b)}$ porque vimos que $2$ no debería ser un cubo módulo $b$. En efecto, nuestro $b$ tiene norma $13$ y 
 \[
 \cub{2}{b} \equiv 2^{\frac{N(b)-1}{3}} = 16 \equiv 3 \pmod b,
 \]
@@ -2504,7 +2512,7 @@ Supongamos que hay un punto $(X:Y:Z)$ con coordenadas enteras y al menos una es 
 \[
 4\bar{X}^3+\bar{Y}^3=0 \qquad\text{en }\OO_K/(b)\cong\FF_{13},
 \]
-de donde $\bar{X}$ e $\bar{Y}$ son ambas cero o $4={-(\bar{Y}/\bar{X})}^3$, pero vimos que el 2 no es un cubo (y entonces el 4 tampoco), entonces nos queda la primera opción. Esto fuerza a que $X=bX_1$ e $Y=bY_1$ pero entonces la coordenada $Z$ debe ser la unidad y las valuaciones de los primeros dos términos son mayores o iguales a 3, mientras que la del último es 1, por lo que no se pueden cancelar para que la suma dé 0. 
+de donde $\bar{X}$ e $\bar{Y}$ son ambas cero o $4={-(\bar{Y}/\bar{X})}^3$, pero vimos que 2 no es un cubo (y entonces 4 tampoco), entonces nos queda la primera opción. Esto fuerza a que $X=bX_1$ e $Y=bY_1$ pero entonces la coordenada $Z$ debe ser la unidad y las valuaciones de los primeros dos términos son mayores o iguales a 3, mientras que la del último es 1, por lo que no se pueden cancelar para que la suma dé 0. 
 
 Con esa cuenta vimos que $C_2(K_{(b)})=\varnothing$, y por lo tanto la clase $[2]$ queda descartada del grupo de Selmer $S^{(\hat\phi)}(E'_t/K)$.
 
